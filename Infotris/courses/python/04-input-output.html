@@ -42,7 +42,7 @@
     <main>
         <header class="lesson-header">
             <div class="lesson-header__inner">
-                <a class="lesson-header__back" href="./">? Syllabus</a>
+                <a class="lesson-header__back" href="./">← Syllabus</a>
                 <p class="lesson-header__label">Lesson 2 · Python</p>
                 <h1 class="lesson-header__title">Input and Output</h1>
                 <p class="lesson-header__meta">~35 min</p>
@@ -51,7 +51,7 @@
         <article class="lesson-content">
             <div class="lesson-content__inner">
                 <h2>1. Why Input and Output Matter</h2>
-                <p>Programs aren''t very useful if they just run silently. To make interactive applications, you need two things:</p>
+                <p>Programs aren't very useful if they just run silently. To make interactive applications, you need two things:</p>
                 <ul>
                     <li><strong>Output:</strong> Displaying information to the user on their screen</li>
                     <li><strong>Input:</strong> Receiving information from the user through their keyboard</li>
@@ -59,7 +59,7 @@
                 <p>Together, input and output (I/O) create a conversation between your program and the user. This lesson teaches you how to make that conversation happen.</p>
 
                 <h2>2. The print() Function — Displaying Output</h2>
-                <p>We''ve already used <code>print()</code> to display text. Let''s dive deeper into how powerful this function really is.</p>
+                <p>We've already used <code>print()</code> to display text. Let's dive deeper into how powerful this function really is.</p>
 
                 <h3>Basic Output</h3>
                 <p>The simplest way to display something is:</p>
@@ -91,13 +91,13 @@ print("My name is", name, "and I am", age, "years old.")</code></pre>
                 <pre><code>My name is Bob and I am 20 years old.</code></pre>
 
                 <h3>Why This Matters</h3>
-                <p>Output is how your program communicates with the user. Without it, the user wouldn''t know what your program is doing.</p>
+                <p>Output is how your program communicates with the user. Without it, the user wouldn't know what your program is doing.</p>
 
                 <h2>3. The input() Function — Receiving Input</h2>
                 <p>The <code>input()</code> function pauses your program, waits for the user to type something, and then stores what they typed as a string.</p>
 
                 <h3>Basic Input</h3>
-                <p>Here''s the simplest form:</p>
+                <p>Here's the simplest form:</p>
                 <pre><code>name = input()
 print("You entered:", name)</code></pre>
                 <p>When you run this, the program waits silently for the user to type. If the user types "Charlie", the program displays:</p>
@@ -117,7 +117,7 @@ Hello, David</code></pre>
 print(type(age))</code></pre>
                 <p><strong>Output (when user types "25"):</strong></p>
                 <pre><code>Enter your age: 25
-&lt;class ''str''&gt;</code></pre>
+&lt;class 'str'&gt;</code></pre>
                 <p>The age is stored as the string <code>"25"</code>, not the number <code>25</code>. This matters when doing math!</p>
 
                 <h2>4. Converting Input to Numbers</h2>
@@ -217,7 +217,7 @@ print(f"You are {age} years old.")</code></pre>
                     <div class="practice-panel__header">
                         <span class="practice-panel__eyebrow">Interactive Practice</span>
                         <h2 id="practice-title" class="practice-panel__title">Mini Practice: Create an Interactive Greeting Program</h2>
-                        <p class="practice-panel__hint">Write a Python script that asks for the user''s name and greets them. Use input() to ask, and f-strings to display a personalized greeting. Save as <code>greet.py</code> and run it.</p>
+                        <p class="practice-panel__hint">Write a Python script that asks for the user's name and greets them. Use input() to ask, and f-strings to display a personalized greeting. Save as <code>greet.py</code> and run it.</p>
                         <div class="practice-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                             <div class="practice-progress__bar"></div>
                         </div>
@@ -242,7 +242,7 @@ print(f"You are {age} years old.")</code></pre>
                     <div class="practice-success" hidden>
                         <span class="practice-success__icon" aria-hidden="true">?</span>
                         <p class="practice-success__title">Practice complete!</p>
-                        <p class="practice-success__text">Great! You''ve created an interactive program. You now understand the basics of input and output. Take the quiz below to test your knowledge.</p>
+                        <p class="practice-success__text">Great! You've created an interactive program. You now understand the basics of input and output. Take the quiz below to test your knowledge.</p>
                     </div>
                 </section>
 
@@ -256,12 +256,12 @@ print(f"You are {age} years old.")</code></pre>
                         <p class="quiz-question__text">1. What does the <code>input()</code> function return?</p>
                         <div class="quiz-options">
                             <label class="quiz-option">
-                                <input type="radio" name="q1" data-correct="true" data-explanation="Correct! No matter what the user types—even if it''s a number—input() always returns a string.">
+                                <input type="radio" name="q1" data-correct="true" data-explanation="Correct! No matter what the user types—even if it's a number—input() always returns a string.">
                                 <span class="quiz-option__indicator"></span>
                                 <span class="quiz-option__text">A string, regardless of what the user types</span>
                             </label>
                             <label class="quiz-option">
-                                <input type="radio" name="q1" data-correct="false" data-explanation="Incorrect. input() returns a string. If the user types a number, it''s still stored as text.">
+                                <input type="radio" name="q1" data-correct="false" data-explanation="Incorrect. input() returns a string. If the user types a number, it's still stored as text.">
                                 <span class="quiz-option__indicator"></span>
                                 <span class="quiz-option__text">A number if the user enters digits</span>
                             </label>
@@ -275,7 +275,7 @@ print(f"You are {age} years old.")</code></pre>
                     </div>
 
                     <div class="quiz-question">
-                        <p class="quiz-question__text">2. You need to get a user''s age as a number to perform calculations. What should you do?</p>
+                        <p class="quiz-question__text">2. You need to get a user's age as a number to perform calculations. What should you do?</p>
                         <div class="quiz-options">
                             <label class="quiz-option">
                                 <input type="radio" name="q2" data-correct="false" data-explanation="Incorrect. Calling input() without conversion will give you a string, not a number.">
@@ -310,7 +310,7 @@ print(f"You are {age} years old.")</code></pre>
                                 <span class="quiz-option__text">Hello World</span>
                             </label>
                             <label class="quiz-option">
-                                <input type="radio" name="q3" data-correct="false" data-explanation="Incorrect. print() would only produce an error if the arguments weren''t properly formatted.">
+                                <input type="radio" name="q3" data-correct="false" data-explanation="Incorrect. print() would only produce an error if the arguments weren't properly formatted.">
                                 <span class="quiz-option__indicator"></span>
                                 <span class="quiz-option__text">An error</span>
                             </label>
@@ -324,20 +324,20 @@ print(f"You are {age} years old.")</code></pre>
                     </div>
 
                     <div class="quiz-question">
-                        <p class="quiz-question__text">4. Which f-string correctly displays a user''s name and age?</p>
+                        <p class="quiz-question__text">4. Which f-string correctly displays a user's name and age?</p>
                         <div class="quiz-options">
                             <label class="quiz-option">
-                                <input type="radio" name="q4" data-correct="false" data-explanation="Incorrect. Without the ''f'' prefix, {name} and {age} are treated as literal text, not variables.">
+                                <input type="radio" name="q4" data-correct="false" data-explanation="Incorrect. Without the 'f' prefix, {name} and {age} are treated as literal text, not variables.">
                                 <span class="quiz-option__indicator"></span>
                                 <span class="quiz-option__text">"I am {name} and {age} years old"</span>
                             </label>
                             <label class="quiz-option">
-                                <input type="radio" name="q4" data-correct="true" data-explanation="Correct! The ''f'' prefix tells Python to interpret the curly braces as variable placeholders.">
+                                <input type="radio" name="q4" data-correct="true" data-explanation="Correct! The 'f' prefix tells Python to interpret the curly braces as variable placeholders.">
                                 <span class="quiz-option__indicator"></span>
                                 <span class="quiz-option__text">f"I am {name} and {age} years old"</span>
                             </label>
                             <label class="quiz-option">
-                                <input type="radio" name="q4" data-correct="false" data-explanation="Incorrect. The ''s'' is not a Python string prefix for formatting. Use ''f'' for f-strings.">
+                                <input type="radio" name="q4" data-correct="false" data-explanation="Incorrect. The 's' is not a Python string prefix for formatting. Use 'f' for f-strings.">
                                 <span class="quiz-option__indicator"></span>
                                 <span class="quiz-option__text">s"I am {name} and {age} years old"</span>
                             </label>
@@ -350,7 +350,7 @@ print(f"You are {age} years old.")</code></pre>
 
                 <div class="lesson-placeholder" style="margin-top: var(--space-lg); border-style: solid; border-color: var(--text-primary);">
                     <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">?? Progression</h3>
-                    <p style="font-size: 0.875rem; margin-bottom: 0; color: var(--text-secondary);">By mastering input and output, you can now build interactive programs that communicate with users. Next, you''ll learn about **Data Types and Variables** to store and manipulate different kinds of information.</p>
+                    <p style="font-size: 0.875rem; margin-bottom: 0; color: var(--text-secondary);">By mastering input and output, you can now build interactive programs that communicate with users. Next, you'll learn about **Data Types and Variables** to store and manipulate different kinds of information.</p>
                 </div>
 
                 <nav class="lesson-nav">

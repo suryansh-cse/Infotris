@@ -1,0 +1,25 @@
+8: *   import { adminAuth, adminFirestore, adminStorage } from '@/lib/firebase-admin'
+17:} from 'firebase-admin/app';
+24:} from 'firebase/auth';
+27:} from 'firebase/firestore';
+30:} from 'firebase/storage';
+31:import type { UserRecord } from 'firebase/auth';
+42:};
+47:}
+55:  });
+56:} catch (error) {
+61:  });
+62:}
+75:    const decoded = await adminAuth.verifySessionCookie(idToken, true /* auto });
+77:  } catch (error) {
+80:  }
+81:}
+91:  } catch (error) {
+94:  }
+95:}
+106:  } catch (error) {
+109:  }
+110:}
+119:  } catch (error) {
+122:  }
+123:}
