@@ -35,8 +35,9 @@ The static application does not use a Firebase Admin SDK or server API routes.
 ## Firebase console checks
 
 1. Enable the Email/Password sign-in provider in Firebase Authentication.
-2. Add `suryansh-cse.github.io` to the Firebase Authentication authorized
-   domains.
+2. Add both `suryansh-cse.github.io` and `infotris.com` to the Firebase
+   Authentication authorized domains. GitHub Pages currently redirects the
+   `github.io` URL to `infotris.com`.
 3. Keep Firestore security rules scoped to the signed-in user's own
    `users/{uid}` document.
 4. Confirm the configured app uses the same Firebase project as the existing
