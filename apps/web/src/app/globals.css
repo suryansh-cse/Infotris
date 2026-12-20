@@ -52,15 +52,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   letter-spacing: -0.7px;
 }
 .brand-mark {
-  display: grid;
-  width: 31px;
-  height: 31px;
-  place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(140deg, var(--spectrum-cyan), var(--accent) 58%, var(--spectrum-magenta));
-  color: #0b0c12;
-  font-size: 18px;
-  line-height: 1;
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 11px;
+  background: #08090d;
+  object-fit: cover;
 }
 .site-nav {
   display: flex;
@@ -728,7 +727,7 @@ main { min-height: calc(100vh - 160px); }
 @media (max-width: 420px) {
   .site-header, .page-shell, .dashboard-shell, .footer-inner { width: calc(100% - 30px); }
   .brand { gap: 8px; font-size: 18px; }
-  .brand-mark { width: 28px; height: 28px; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
   .site-nav { gap: 10px; font-size: 12px; }
   .site-nav .nav-cta { padding: 8px 10px; }
   .hero h1 { letter-spacing: -2px; }
