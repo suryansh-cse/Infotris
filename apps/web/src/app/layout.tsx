@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import AppFooter from "@/components/AppFooter";
+import AppHeader from "@/components/AppHeader";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Infotris | Learn · Build · Grow",
+  description:
+    "A clearer, more practical way for university students to learn engineering and technology.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>
+        <AppHeader />
+        <main>{children}</main>
+        <AppFooter />
+      </body>
+    </html>
+  );
+}
