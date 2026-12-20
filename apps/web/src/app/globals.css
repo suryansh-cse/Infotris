@@ -302,26 +302,35 @@ input:focus-visible {
   transition: opacity 180ms ease;
 
   &:hover { opacity: 0.78; }
-  &:hover .brand-mark {
+  &:hover .brand-logo-wrap {
     transform: rotate(-8deg) scale(1.07);
     border-color: var(--cyan);
     box-shadow: 0 0 18px var(--glow-cyan);
   }
 }
 
-.brand-mark {
-  display: block;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+/* BrandLogo wrapper — sized by the component via inline style */
+.brand-logo-wrap {
+  flex-shrink: 0;
   border: 1px solid var(--line-strong);
   border-radius: 11px;
   background: var(--surface);
-  object-fit: cover;
+  overflow: hidden;
   transition:
     transform 300ms var(--ease-spring),
     border-color 260ms ease,
-    box-shadow 260ms ease;
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+/* Individual logo images inside the wrapper */
+.brand-mark {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  top: 0 !important;
+  left: 0 !important;
 }
 
 .site-nav {
@@ -1441,7 +1450,7 @@ main { min-height: calc(100vh - 160px); }
   .site-header { padding-inline: 15px; }
   .page-shell, .dashboard-shell, .footer-inner { width: calc(100% - 30px); }
   .brand { gap: 8px; font-size: 18px; }
-  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 9px; }
+  .brand-logo-wrap { width: 34px !important; height: 34px !important; border-radius: 9px; }
   .site-nav { gap: 8px; font-size: 12px; }
   .nav-cta { padding: 8px 10px; }
   .hero h1 { letter-spacing: -2px; }

@@ -1,19 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AppHeader() {
   return (
     <header className="site-header">
       <Link aria-label="Infotris home" className="brand" href="/" prefetch={false}>
-        <Image
-          alt=""
-          className="brand-mark"
-          height={40}
-          src="/infotris-logo.svg"
-          unoptimized
-          width={40}
-        />
+        <BrandLogo size={40} />
         <span>Infotris</span>
       </Link>
       <nav aria-label="Main navigation" className="site-nav">

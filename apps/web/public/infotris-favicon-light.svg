@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!--
+    Infotris Light Theme — Browser tab favicon
+    Soft off-white rounded background · Dark ink glyph
+    Matches the I2-Light reference: rounded rect, #f0f0f4 fill, dark "i"
+    Do not apply CSS filters or invert this file.
+  -->
+  <rect width="1024" height="1024" rx="220" ry="220" fill="#f0f0f4"/>
+  <!-- Glyph — same paths as dark logo, solid dark ink -->
+  <circle cx="555" cy="190" r="85" fill="#12141c"/>
+  <path d="M470 557 L640 387 L640 315 L530 315 Q470 315 470 375 Z" fill="#12141c"/>
+  <path d="M427 640 L597 470 L597 800 Q597 860 537 860 L427 860 Z" fill="#12141c"/>
+</svg>
