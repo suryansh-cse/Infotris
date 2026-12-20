@@ -7,6 +7,11 @@ Next.js uses `output: "export"`, `trailingSlash: true`, and the `/Infotris`
 base path. Internal navigation is handled with Next.js links so the project
 prefix is applied automatically.
 
+GitHub Pages currently redirects the `github.io` URL to the repository's
+configured `infotris.com` domain. The post-build step also mirrors the export
+under `out/Infotris` so the `/Infotris` asset and navigation prefix works on
+that custom-domain redirect as well as on the project Pages URL.
+
 ## GitHub repository setup
 
 1. In **Settings → Pages**, select **GitHub Actions** as the build and
