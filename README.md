@@ -3,23 +3,6 @@
 Infotris helps university students understand technical concepts, learn from
 mistakes, follow structured trails, and build practical engineering skills.
 
-<<<<<<< HEAD
-Linkedin - https://www.linkedin.com/in/suryansh-cse10/
-
-## Profile image uploads
-
-Profile photos and banners are uploaded to Firebase Storage under
-`profileImages/{userId}/avatar` and `profileImages/{userId}/banner`. Their
-download URLs are saved with the profile in `users/{userId}` in Firestore.
-The Storage rules in `storage.rules` restrict uploads and reads to the signed-in
-owner and allow JPEG, PNG, WebP, or GIF images up to 5 MB.
-
-After enabling Firebase Storage for the `infotris` project, deploy the rules with:
-
-```sh
-firebase deploy --only storage --project infotris
-```
-=======
 **Learn · Build · Grow**
 
 The active website is the Next.js application in [`apps/web`](apps/web/). It is
@@ -54,4 +37,10 @@ Changes to `main` run [the GitHub Pages workflow](.github/workflows/static.yml).
 The workflow builds only `apps/web`, uploads `apps/web/out`, and deploys that
 artifact. Configure the repository's Pages source as **GitHub Actions** and add
 the Firebase repository variables described in [Firebase setup](docs/firebase.md).
->>>>>>> 0205075962f39fb1eb107bec2bccf7d56dd0db69
+
+## Existing Firebase Storage policy
+
+The repository retains `firebase.json` and `storage.rules` for existing profile
+image data. The current static application does not include profile editing or
+image-upload routes; the retained rules restrict access to a signed-in owner.
+Review the Firebase project before changing or deploying those rules.
