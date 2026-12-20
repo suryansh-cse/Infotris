@@ -21,9 +21,7 @@ const themeScript = `
 (function(){
   try {
     var s = localStorage.getItem('infotris-theme');
-    var p = (s === 'light' || s === 'dark' || s === 'system') ? s : 'system';
-    var dark = p === 'dark' || (p === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
   } catch(e) {}
 })();
 `;

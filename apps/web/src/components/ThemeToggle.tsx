@@ -4,9 +4,8 @@ import { useTheme } from "@/components/ThemeProvider";
 import type { ThemePreference } from "@/lib/theme";
 
 const OPTIONS: { value: ThemePreference; label: string; icon: string }[] = [
-  { value: "light",  label: "Light theme",  icon: "☀" },
-  { value: "system", label: "System theme", icon: "⊙" },
-  { value: "dark",   label: "Dark theme",   icon: "☽" },
+  { value: "light", label: "Origin",   icon: "☀" },
+  { value: "dark",  label: "Obsidian", icon: "☽" },
 ];
 
 export default function ThemeToggle() {
@@ -25,6 +24,7 @@ export default function ThemeToggle() {
           type="button"
         >
           <span aria-hidden="true">{opt.icon}</span>
+          <span className="theme-btn-label">{opt.label}</span>
         </button>
       ))}
     </div>

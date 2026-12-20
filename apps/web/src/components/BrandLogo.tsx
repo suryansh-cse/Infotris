@@ -22,8 +22,8 @@ export default function BrandLogo({
   size?: number;
   className?: string;
 }) {
-  const { resolved } = useTheme();
-  const isDark = resolved === "dark";
+  const { preference } = useTheme();
+  const isDark = preference === "dark";
 
   return (
     <span

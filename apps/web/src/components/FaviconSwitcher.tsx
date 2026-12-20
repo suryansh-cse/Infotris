@@ -17,16 +17,15 @@ import { useTheme } from "@/components/ThemeProvider";
  * the /Infotris GitHub Pages base path after next build + postbuild.
  */
 export default function FaviconSwitcher() {
-  const { resolved } = useTheme();
+  const { preference } = useTheme();
 
   useEffect(() => {
     const href =
-      resolved === "light"
+      preference === "light"
         ? "/infotris-favicon-light.svg"
         : "/infotris-logo.svg";
 
-    // Cache-bust so the browser doesn't serve a stale icon
-    const busted = `${href}?v=${resolved}`;
+    const busted = `${href}?v=${preference}`;
 
     // Update every <link rel="icon"> element
     const links = document.querySelectorAll<HTMLLinkElement>("link[rel~='icon']");
@@ -42,7 +41,7 @@ export default function FaviconSwitcher() {
       link.href = busted;
       document.head.appendChild(link);
     }
-  }, [resolved]);
+  }, [preference]);
 
   return null;
 }

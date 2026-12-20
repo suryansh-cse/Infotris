@@ -11,19 +11,16 @@ import {
 import {
   THEME_KEY,
   readStoredPreference,
-  resolveTheme,
   type ThemePreference,
 } from "@/lib/theme";
 
 type ThemeContextValue = {
   preference: ThemePreference;
-  resolved: "light" | "dark";
   setPreference: (p: ThemePreference) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue>({
-  preference: "system",
-  resolved: "dark",
+  preference: "dark",
   setPreference: () => {},
 });
 
@@ -31,46 +28,29 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+// "resolved" alias — with only two explicit modes, preference IS the resolved value.
+export function useResolvedTheme(): ThemePreference {
+  return useTheme().preference;
+}
+
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-  // Lazy initialisers — read localStorage and matchMedia once on first render,
-  // avoiding a synchronous setState inside useEffect (react-hooks/set-state-in-effect).
+  // Lazy initialiser — reads localStorage once, defaults to "dark" (Obsidian).
   const [preference, setPreferenceState] = useState<ThemePreference>(
     () => readStoredPreference(),
   );
-  const [systemDark, setSystemDark] = useState<boolean>(
-    () =>
-      typeof window !== "undefined"
-        ? window.matchMedia("(prefers-color-scheme: dark)").matches
-        : true,
-  );
 
-  // Subscribe to OS colour-scheme changes only (no setState on mount).
+  // Keep <html data-theme> in sync.
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    function onSystemChange(e: MediaQueryListEvent) {
-      setSystemDark(e.matches);
-    }
-    mq.addEventListener("change", onSystemChange);
-    return () => mq.removeEventListener("change", onSystemChange);
-  }, []);
-
-  // Keep <html data-theme> in sync with the resolved value.
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      resolveTheme(preference, systemDark),
-    );
-  }, [preference, systemDark]);
+    document.documentElement.setAttribute("data-theme", preference);
+  }, [preference]);
 
   const setPreference = useCallback((p: ThemePreference) => {
     setPreferenceState(p);
     localStorage.setItem(THEME_KEY, p);
   }, []);
 
-  const resolved = resolveTheme(preference, systemDark);
-
   return (
-    <ThemeContext.Provider value={{ preference, resolved, setPreference }}>
+    <ThemeContext.Provider value={{ preference, setPreference }}>
       {children}
     </ThemeContext.Provider>
   );
