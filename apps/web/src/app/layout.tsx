@@ -37,7 +37,6 @@ export default function RootLayout({
     <html lang="en" data-theme="dark">
       <head>
         {/* Flash-prevention: sets data-theme before first paint */}
-        {/* eslint-disable-next-line react/no-danger */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
 
         {/*

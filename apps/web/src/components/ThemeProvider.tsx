@@ -32,16 +32,21 @@ export function useTheme() {
 }
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreferenceState] = useState<ThemePreference>("system");
-  const [systemDark, setSystemDark] = useState(true);
+  // Lazy initialisers — read localStorage and matchMedia once on first render,
+  // avoiding a synchronous setState inside useEffect (react-hooks/set-state-in-effect).
+  const [preference, setPreferenceState] = useState<ThemePreference>(
+    () => readStoredPreference(),
+  );
+  const [systemDark, setSystemDark] = useState<boolean>(
+    () =>
+      typeof window !== "undefined"
+        ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        : true,
+  );
 
-  // On mount: read stored preference + current OS preference
+  // Subscribe to OS colour-scheme changes only (no setState on mount).
   useEffect(() => {
-    const stored = readStoredPreference();
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setPreferenceState(stored);
-    setSystemDark(mq.matches);
-
     function onSystemChange(e: MediaQueryListEvent) {
       setSystemDark(e.matches);
     }
@@ -49,10 +54,12 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", onSystemChange);
   }, []);
 
-  // Apply data-theme to <html> whenever preference or system changes
+  // Keep <html data-theme> in sync with the resolved value.
   useEffect(() => {
-    const resolved = resolveTheme(preference, systemDark);
-    document.documentElement.setAttribute("data-theme", resolved);
+    document.documentElement.setAttribute(
+      "data-theme",
+      resolveTheme(preference, systemDark),
+    );
   }, [preference, systemDark]);
 
   const setPreference = useCallback((p: ThemePreference) => {
