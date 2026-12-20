@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AppFooter from "@/components/AppFooter";
 import AppHeader from "@/components/AppHeader";
+import RouteTransition from "@/components/RouteTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AppHeader />
-        <main>{children}</main>
+        <main>
+          <RouteTransition>{children}</RouteTransition>
+        </main>
         <AppFooter />
       </body>
     </html>

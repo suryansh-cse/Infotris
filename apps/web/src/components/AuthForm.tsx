@@ -9,6 +9,7 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth, firebaseConfigured } from "@/lib/firebase-client";
+import PageMotion from "@/components/PageMotion";
 
 type AuthMode = "signin" | "signup";
 
@@ -79,10 +80,11 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
   const isSignup = mode === "signup";
 
   return (
-    <section className="auth-shell">
-      <div className="auth-card">
-        <p className="eyebrow">Learn · Build · Grow</p>
-        <h1>{isSignup ? "Create your account" : "Welcome back"}</h1>
+    <PageMotion variant={isSignup ? "auth-signup" : "auth-signin"}>
+      <section className="auth-shell">
+      <div className="auth-card" data-motion-reveal="focus">
+        <p className="eyebrow" data-motion-reveal="rise">Learn · Build · Grow</p>
+        <h1 data-motion-reveal="rise">{isSignup ? "Create your account" : "Welcome back"}</h1>
         <p className="auth-intro">
           {isSignup
             ? "Create an Infotris account to begin your learning journey."
@@ -103,7 +105,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           {isSignup && (
-            <div className="form-field">
+            <div className="form-field" data-motion-reveal="rise">
               <label htmlFor="display-name">Name</label>
               <input
                 autoComplete="name"
@@ -116,7 +118,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               />
             </div>
           )}
-          <div className="form-field">
+          <div className="form-field" data-motion-reveal="rise">
             <label htmlFor="email">Email address</label>
             <input
               autoComplete="email"
@@ -128,7 +130,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               value={email}
             />
           </div>
-          <div className="form-field">
+          <div className="form-field" data-motion-reveal="rise">
             <label htmlFor="password">Password</label>
             <input
               autoComplete={isSignup ? "new-password" : "current-password"}
@@ -142,9 +144,13 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
           </div>
           <button
             className="button button-primary"
+            data-motion-reveal="rise"
             disabled={!firebaseConfigured || isSubmitting}
             type="submit"
           >
+            {isSubmitting && (
+              <span aria-hidden="true" className="button-spinner" />
+            )}
             {isSubmitting
               ? "Please wait..."
               : isSignup
@@ -153,7 +159,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
           </button>
         </form>
 
-        <p className="auth-switch">
+        <p className="auth-switch" data-motion-reveal="rise">
           {isSignup ? "Already have an account?" : "New to Infotris?"}{" "}
           <Link
             className="text-link"
@@ -164,6 +170,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
           </Link>
         </p>
       </div>
-    </section>
+      </section>
+    </PageMotion>
   );
 }

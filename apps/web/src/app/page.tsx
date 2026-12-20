@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageMotion from "@/components/PageMotion";
 
 const principles = [
   {
@@ -23,20 +24,21 @@ const principles = [
 
 export default function Home() {
   return (
-    <div className="page-shell">
+    <PageMotion variant="home">
+      <div className="page-shell">
       <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Learn · Build · Grow</p>
-          <h1>
+        <div className="hero-copy" data-motion-reveal="rise">
+          <p className="eyebrow" data-motion-reveal="rise">Learn · Build · Grow</p>
+          <h1 data-motion-reveal="rise">
             Make technical learning
             <span> clear, practical, and yours.</span>
           </h1>
-          <p className="hero-description">
+          <p className="hero-description" data-motion-reveal="rise">
             Infotris is a learning platform for university students who want to
             understand difficult ideas, work through mistakes, and build
             practical engineering skills.
           </p>
-          <div className="button-row">
+          <div className="button-row" data-motion-reveal="rise">
             <Link className="button button-primary" href="/auth/signup/" prefetch={false}>
               Create your account
             </Link>
@@ -50,13 +52,29 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="hero-card" aria-label="The Infotris learning approach">
+        <div
+          aria-label="The Infotris learning approach"
+          className="hero-card"
+          data-motion-reveal="float"
+        >
+          <svg
+            aria-hidden="true"
+            className="hero-constellation"
+            viewBox="0 0 500 320"
+          >
+            <path d="M40 265C132 230 104 94 222 135S332 251 458 64" />
+            <path d="M50 54C148 117 301 28 451 206" />
+            <circle cx="40" cy="265" r="5" />
+            <circle cx="222" cy="135" r="6" />
+            <circle cx="458" cy="64" r="5" />
+            <circle className="constellation-pulse" cx="451" cy="206" r="4" />
+          </svg>
           <div className="hero-card-top">
             <span className="status-dot" aria-hidden="true" />
             <span>A more intentional way to learn</span>
           </div>
           <div className="learning-loop">
-            <div className="loop-step">
+            <div className="loop-step" data-motion-reveal="rise">
               <span className="loop-index">1</span>
               <div>
                 <strong>Start with the why</strong>
@@ -64,7 +82,7 @@ export default function Home() {
               </div>
             </div>
             <div className="loop-connector" aria-hidden="true" />
-            <div className="loop-step">
+            <div className="loop-step" data-motion-reveal="rise">
               <span className="loop-index">2</span>
               <div>
                 <strong>Try, notice, adjust</strong>
@@ -72,7 +90,7 @@ export default function Home() {
               </div>
             </div>
             <div className="loop-connector" aria-hidden="true" />
-            <div className="loop-step">
+            <div className="loop-step" data-motion-reveal="rise">
               <span className="loop-index">3</span>
               <div>
                 <strong>Put ideas to work</strong>
@@ -90,9 +108,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="principles-section" aria-labelledby="principles-title">
-        <div className="section-heading">
-          <p className="eyebrow">The Infotris philosophy</p>
+      <div
+        aria-hidden="true"
+        className="motion-divider"
+        data-motion-reveal="divider"
+      />
+      <section
+        aria-labelledby="principles-title"
+        className="principles-section"
+      >
+        <div className="section-heading" data-motion-reveal="rise">
+          <p className="eyebrow" data-motion-reveal="rise">The Infotris philosophy</p>
           <h2 id="principles-title">Learn with intention.</h2>
           <p>
             A useful learning journey is more than a collection of tutorials.
@@ -101,7 +127,11 @@ export default function Home() {
         </div>
         <div className="principles-grid">
           {principles.map((principle) => (
-            <article className="principle-card" key={principle.number}>
+            <article
+              className="principle-card"
+              data-motion-reveal="rise"
+              key={principle.number}
+            >
               <span className="principle-number">{principle.number}</span>
               <h3>{principle.title}</h3>
               <p>{principle.description}</p>
@@ -110,7 +140,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="continue-banner">
+      <section className="continue-banner" data-motion-reveal="wide">
         <div>
           <p className="eyebrow">Your learning, in one place</p>
           <h2>Pick up where you left off.</h2>
@@ -123,6 +153,7 @@ export default function Home() {
           Continue to Infotris
         </Link>
       </section>
-    </div>
+      </div>
+    </PageMotion>
   );
 }
