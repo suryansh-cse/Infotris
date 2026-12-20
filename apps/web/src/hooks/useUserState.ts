@@ -1,220 +1,200 @@
-/**
- * useUserState — React Hook for Firebase Auth + Firestore user state
- * 
- * Handles auth state changes and loads user document from Firestore.
- * Provides typed user data and loading/error states for use in React components
- * and Next.js server components.
- * 
- * Usage:
- *   const { user, isLoading, error, stats } = useUserState();
- *   if (isLoading) return <Spinner />;
- *   if (error) return <Error fallback />;
- *   // otherwise use stats, user, etc.
- */
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import { 
-  onAuthStateChanged, 
-  User as FirebaseUser,
-  signOut as authSignOut 
-} from 'firebase/auth';
-import { 
-  getDoc, 
-  setDoc,
-  doc 
-} from 'firebase/firestore';
-import { auth, userDocRef } from '@/lib/firebase-client';
-import { withTimeout } from '@/utils/withTimeout';
+import { useCallback, useEffect, useState } from "react";
+import {
+  onAuthStateChanged,
+  signOut as firebaseSignOut,
+  type User,
+} from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db, firebaseConfigured } from "@/lib/firebase-client";
 
-interface UserState {
+type UserStats = {
+  level: number | null;
+  xp: number | null;
+  streak: number | null;
+  coins: number | null;
+};
+
+type UserProfile = {
+  displayName: string | null;
+  currentTrail: string | null;
+  currentLesson: string | null;
+};
+
+type LearningState = {
+  currentTrail: string | null;
+  currentLesson: string | null;
+  completedItems: number | null;
+};
+
+type UserState = {
   isLoading: boolean;
-  user: FirebaseUser | null;
+  user: User | null;
   error: string | null;
-  uid: string | null;
-  profile: {
-    displayName: string | null;
-    email: string | null;
-    avatarUrl: string | null;
-    bannerUrl: string | null;
-    bio: string | null;
-    college: string | null;
-    ai_companion: 'nova' | 'byte' | 'axis' | null;
-    currentTrail: string | null;
-    currentLesson: string | null;
-  } | null;
-  stats: {
-    level: number;
-    xp: number;
-    streak: number;
-    coins: number;
-  } | null;
+  profile: UserProfile | null;
+  stats: UserStats | null;
+  learning: LearningState | null;
+};
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
 }
 
-interface UseUserStateReturn extends UserState {
-  signOut: () => Promise<void>;
+function asString(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value : null;
 }
 
-export const useUserState = (): UseUserStateReturn => {
-  const [state, setState] = useState<UserState>({
-    isLoading: true,
-    user: null,
-    error: null,
-    uid: null,
-    profile: null,
-    stats: null,
-  });
+function asNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
 
-  // Initialize auth state and load user data
+function readUserData(value: unknown): Pick<UserState, "profile" | "stats" | "learning"> {
+  const root = asRecord(value);
+  if (!root) {
+    return { profile: null, stats: null, learning: null };
+  }
+
+  const profileRecord = asRecord(root.profile);
+  const statsRecord = asRecord(root.stats);
+  const learningRecord = asRecord(root.learning);
+  const progressRecord = asRecord(learningRecord?.progress);
+  const completedItems = progressRecord?.completedItems;
+
+  const profile: UserProfile | null = profileRecord
+    ? {
+        displayName: asString(profileRecord.displayName),
+        currentTrail: asString(profileRecord.currentTrail),
+        currentLesson: asString(profileRecord.currentLesson),
+      }
+    : null;
+
+  const stats: UserStats | null = statsRecord
+    ? {
+        level: asNumber(statsRecord.level),
+        xp: asNumber(statsRecord.xp),
+        streak: asNumber(statsRecord.streak),
+        coins: asNumber(statsRecord.coins),
+      }
+    : null;
+
+  const learning: LearningState | null = learningRecord
+    ? {
+        currentTrail: asString(learningRecord.currentTrail),
+        currentLesson: asString(learningRecord.currentLesson),
+        completedItems: Array.isArray(completedItems)
+          ? completedItems.length
+          : null,
+      }
+    : null;
+
+  return { profile, stats, learning };
+}
+
+const initialState: UserState = {
+  isLoading: true,
+  user: null,
+  error: null,
+  profile: null,
+  stats: null,
+  learning: null,
+};
+
+export function useUserState() {
+  const [state, setState] = useState<UserState>(initialState);
+
   useEffect(() => {
-    if (!auth) {
-      console.warn('[useUserState] Firebase auth not initialized');
-      setState(prev => ({ ...prev, isLoading: false }));
+    const firebaseAuth = auth;
+    const firestore = db;
+
+    if (!firebaseConfigured || !firebaseAuth || !firestore) {
       return;
     }
 
-    const unsub = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        try {
-          // Load user document from Firestore with timeout
-          const userDoc = await withTimeout(
-            getDoc(userDocRef(user.uid)),
-            5000,
-            'Firestore read timeout in useUserState'
-          );
+    let active = true;
+    let latestRequest = 0;
 
-          if (userDoc.exists()) {
-            const data = userDoc.data();
-            setState({
-              isLoading: false,
-              user,
-              error: null,
-              uid: user.uid,
-              profile: {
-                displayName: data.profile?.displayName ?? user.displayName ?? null,
-                email: data.profile?.email ?? user.email ?? null,
-                avatarUrl: data.profile?.avatarUrl ?? null,
-                bannerUrl: data.profile?.bannerUrl ?? null,
-                bio: data.profile?.bio ?? null,
-                college: data.profile?.college ?? null,
-                ai_companion: data.profile?.ai_companion ?? null,
-                currentTrail: data.profile?.currentTrail ?? null,
-                currentLesson: data.profile?.currentLesson ?? null,
-              },
-              stats: {
-                level: data.stats?.level ?? 1,
-                xp: data.stats?.xp ?? 0,
-                streak: data.stats?.streak ?? 0,
-                coins: data.stats?.coins ?? 0,
-              },
-            });
-          } else {
-            // New user — write defaults
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            const _ = setDoc(userDocRef(user.uid), createDefaultUserStateValue, { merge: true });
-            setState({
-              isLoading: false,
-              user,
-              error: null,
-              uid: user.uid,
-              profile: createDefaultUserStateValue.profile,
-              stats: createDefaultUserStateValue.stats,
-            });
-          }
-        } catch (err) {
-          console.error('[useUserState] Error loading user data:', err);
+    const unsubscribe = onAuthStateChanged(firebaseAuth, async (user) => {
+      const requestId = ++latestRequest;
+
+      if (!user) {
+        if (active) {
+          setState({
+            isLoading: false,
+            user: null,
+            error: null,
+            profile: null,
+            stats: null,
+            learning: null,
+          });
+        }
+        return;
+      }
+
+      setState({
+        isLoading: true,
+        user,
+        error: null,
+        profile: null,
+        stats: null,
+        learning: null,
+      });
+
+      try {
+        const userSnapshot = await getDoc(doc(firestore, "users", user.uid));
+        if (!active || requestId !== latestRequest) {
+          return;
+        }
+
+        const savedData = userSnapshot.exists()
+          ? readUserData(userSnapshot.data())
+          : { profile: null, stats: null, learning: null };
+
+        setState({
+          isLoading: false,
+          user,
+          error: null,
+          ...savedData,
+        });
+      } catch (readError: unknown) {
+        console.error("[Infotris dashboard] Could not read saved progress:", readError);
+        if (active && requestId === latestRequest) {
           setState({
             isLoading: false,
             user,
-            error: 'Failed to load profile. Using defaults.',
-            uid: user.uid,
-            profile: createDefaultUserStateValue.profile,
-            stats: createDefaultUserStateValue.stats,
+            error:
+              "Your account is signed in, but saved progress could not be read. Check your Firestore access rules.",
+            profile: null,
+            stats: null,
+            learning: null,
           });
         }
-      } else {
-        // User signed out — reset state
-        setState({
-          isLoading: false,
-          user: null,
-          error: null,
-          uid: null,
-          profile: null,
-          stats: null,
-        });
       }
     });
 
     return () => {
-      unsub();
+      active = false;
+      unsubscribe();
     };
-  }, []); // Empty deps — effect runs once on mount
+  }, []);
 
-  // Sign out helper
   const signOut = useCallback(async () => {
-    try {
-      await authSignOut(auth);
-      // Reset local state after sign out
-      setState({
-        isLoading: true,
-        user: null,
-        error: null,
-        uid: null,
-        profile: null,
-        stats: null,
-      });
-    } catch (err) {
-      console.error('[useUserState] Sign out error:', err);
-      throw err;
+    const firebaseAuth = auth;
+    if (!firebaseAuth) {
+      throw new Error("Firebase client configuration is missing.");
     }
+
+    await firebaseSignOut(firebaseAuth);
   }, []);
 
   return {
-    isLoading: state.isLoading,
-    user: state.user,
-    error: state.error,
-    uid: state.uid,
-    profile: state.profile,
-    stats: state.stats,
+    ...state,
+    isLoading: firebaseConfigured && state.isLoading,
+    error: firebaseConfigured
+      ? state.error
+      : "Firebase client configuration is missing.",
     signOut,
   };
-};
-
-/** Default user state value for new users */
-const createDefaultUserStateValue = {
-  profile: {
-    displayName: '',
-    email: '',
-    joinedAt: new Date().toISOString(),
-    avatarUrl: null as null,
-    bannerUrl: null as null,
-    bio: null as null,
-    college: null as null,
-    ai_companion: 'nova' as 'nova' | 'byte' | 'axis',
-    trails: ['python'],
-    currentTrail: 'python',
-    currentLesson: '01-intro',
-  },
-  stats: {
-    level: 1,
-    xp: 0,
-    streak: 0,
-    coins: 0,
-  },
-  learning: {
-    currentTrail: 'python',
-    currentLesson: '01-intro',
-    progress: { completedItems: [] },
-    practice: {} as { [key: string]: boolean },
-    quizzes: {} as { [key: string]: boolean },
-  },
-  missions: {
-    weeklyGoals: {
-      'python-lessons': false,
-      'build-project': false,
-      'github-page': false,
-    },
-    completed: [] as string[],
-  },
-  achievements: [] as string[],
-  activity: [] as { timestamp: Date; type: string; label: string }[],
-};
+}

@@ -1,239 +1,161 @@
-/**
- * Dashboard — Infotris 2.0
- * 
- * Protected dashboard rendered after user authentication.
- * Displays user profile, statistics, and learning progress.
- * 
- * Auth: Uses Firebase onAuthStateChanged + Firestore user document.
- * Data compatibility: Reads existing users/{uid} doc; writes merge patches
- *                only for missing fields — never overwrites existing progress.
- * 
- * TODO: Phase 2+ — expand with course navigation, practice, AI companions.
- */
+"use client";
 
-import { useState, useEffect } from 'react';
-import { useUserState } from '@/hooks/useUserState';
-import { onAuthStateChanged } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { auth } from '@/lib/firebase-client';
-import { withTimeout } from '@/utils/withTimeout';
-import { useRouter } from 'next/navigation';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useUserState } from "@/hooks/useUserState";
+import { firebaseConfigured } from "@/lib/firebase-client";
 
-export const DashboardPage = () => {
-  const { user, isLoading: hookLoading, error: hookError, stats: hookStats } =
-    useUserState();
+function displayValue(value: number | null | undefined): string {
+  return typeof value === "number" && Number.isFinite(value)
+    ? new Intl.NumberFormat().format(value)
+    : "Not recorded";
+}
 
+function readableLabel(value: string | null): string {
+  if (!value) {
+    return "Not recorded";
+  }
+
+  return value
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+export default function DashboardPage() {
   const router = useRouter();
+  const { user, isLoading, error, profile, stats, learning, signOut } =
+    useUserState();
+  const [signOutError, setSignOutError] = useState<string | null>(null);
 
-  // Firestore state managed in a local effect
-  const [profile, setProfile] = useState<
-    | {
-        displayName: string | null;
-        email: string | null;
-        avatarUrl: string | null;
-        currentTrail: string | null;
-        currentLesson: string | null;
-      }
-    | null
-  >(null);
-  const [stats, setStats] = useState<
-    | {
-        level: number;
-        xp: number;
-        streak: number;
-        coins: number;
-      }
-    | null
-  >(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    if (!user) {
-      router.replace('/auth/signup');
-      return;
+  async function handleSignOut() {
+    setSignOutError(null);
+    try {
+      await signOut();
+      router.replace("/auth/signin/");
+    } catch {
+      setSignOutError("Sign out failed. Please try again.");
     }
+  }
 
-    ;(async () => {
-      try {
-        const firebaseApp = await import('firebase/app');
-        const app = {
-          apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-          authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-          projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-          storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-          messagingSenderId:
-            process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-          appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-          measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
-        };
-        const initializeApp = firebaseApp.initializeApp(app);
-        const { getFirestore } = await import('firebase/firestore');
-        const db = getFirestore(initializeApp);
-
-        const userDoc = await withTimeout(
-          getDoc(doc(db, 'users', user.uid)),
-          5000,
-          'Firestore read timeout'
-        );
-
-        if (userDoc.exists()) {
-          const data = userDoc.data();
-
-          // Profile — preserve existing, fill missing defaults
-          setProfile({
-            displayName:
-              data.profile?.displayName ??
-              user.displayName ??
-              user.email?.split('@')[0] ?? null,
-            email: data.profile?.email ?? user.email ?? null,
-            avatarUrl:
-              data.profile?.avatarUrl ?? user.photoURL ?? null,
-            currentTrail: data.profile?.currentTrail ?? 'python' ?? null,
-            currentLesson: data.profile?.currentLesson ?? '01-intro' ?? null,
-          });
-
-          // Stats — preserve existing progress, never overwrite
-          setStats({
-            level: data.stats?.level ?? hookStats?.level ?? 1,
-            xp: data.stats?.xp ?? hookStats?.xp ?? 0,
-            streak: data.stats?.streak ?? hookStats?.streak ?? 0,
-            coins: data.stats?.coins ?? hookStats?.coins ?? 0,
-          });
-        } else {
-          // New user — write defaults
-          const defaultData = {
-            profile: {
-              displayName: user.displayName || user.email?.split('@')[0],
-              email: user.email,
-              avatarUrl: user.photoURL,
-              bio: null,
-              currentTrail: 'python',
-              currentLesson: '01-intro',
-            },
-            stats: {
-              level: 1,
-              xp: 0,
-              streak: 0,
-              coins: 0,
-            },
-          };
-
-          await withTimeout(
-            // @ts-ignore - setDoc signature varies by Firebase type definitions
-            setDoc(doc(db, 'users', user.uid), defaultData, { merge: true }),
-            5000
-          );
-
-          setProfile({
-            displayName: (user.displayName || user.email?.split('@')[0]) ?? null,
-            email: user.email ?? null,
-            avatarUrl: user.photoURL ?? null,
-            currentTrail: 'python',
-            currentLesson: '01-intro',
-          });
-
-          setStats({
-            level: 1,
-            xp: 0,
-            streak: 0,
-            coins: 0,
-          });
-        }
-        setLoaded(true);
-      } catch (err: any) {
-        console.error('[Dashboard] Error:', err);
-        setError('Failed to load profile. Your progress is safe.');
-        setLoaded(true);
-      }
-    })();
-  }, [user]);
-
-  // If the hook is still loading, show spinner
-  if (hookLoading || !loaded) {
+  if (isLoading) {
     return (
-      <section className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full border-4 border-current border-t-transparent w-12 h-12 mx-auto mb-4"></div>
-          <p>Loading...</p>
+      <section aria-live="polite" className="dashboard-shell">
+        <p>Loading your account...</p>
+      </section>
+    );
+  }
+
+  if (!user) {
+    return (
+      <section className="auth-shell">
+        <div className="auth-card">
+          <p className="eyebrow">Your learning space</p>
+          <h1>Sign in to continue</h1>
+          <p className="auth-intro">
+            {firebaseConfigured
+              ? "Your dashboard is available after you sign in."
+              : "Firebase account access is not configured for this deployment yet."}
+          </p>
+          {error && <p className="notice" role="status">{error}</p>}
+          <Link className="button button-primary" href="/auth/signin/" prefetch={false}>
+            Go to sign in
+          </Link>
         </div>
       </section>
     );
   }
 
-  // If there's an error from the hook, show it
-  if (hookError && !error) {
-    return (
-      <section className="min-h-screen flex items-center justify-center">
-        <div className="text-center text-red-600">
-          <p>{hookError}</p>
-          <button onClick={() => window.location.reload()} className="mt-2 text-sm underline">
-            Retry
-          </button>
-        </div>
-      </section>
-    );
-  }
-
-  // If data isn't loaded yet, show minimal state
-  if (!profile || !stats) {
-    return (
-      <section className="min-h-screen p-8 text-center">
-        <h1 className="text-2xl font-bold">Welcome Back</h1>
-        <p className="text-gray-600 mt-4">
-          Your dashboard is loading. Please wait a moment.
-        </p>
-      </section>
-    );
-  }
+  const displayName =
+    profile?.displayName || user.displayName || user.email || "Learner";
 
   return (
-    <section className="bg-gray-50 min-h-screen p-6">
-      <div className="max-w-7xl mx-auto">
-        <header className="border-b border-gray-200 bg-white shadow-sm mb-6">
-          <div className="flex items-center gap-3">
-            <div className="avatar avatar-sm">
-              <div
-                class="avatar-item bg-gray-200/40 flex items-center justify-center"
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 9999,
-                  color: 'var(--text-primary)',
-                  fontWeight: '600',
-                }}
-              >
-                {profile.displayName
-                  ? profile.displayName.charAt(0).toUpperCase()
-                  : '?'}
-              </div>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold">{profile.displayName || 'Learner'}</h2>
-              <p className="text-sm text-gray-500">{profile.email || ''}</p>
-            </div>
-          </div>
-        </header>
+    <div className="dashboard-shell">
+      <header className="dashboard-heading">
+        <div>
+          <p className="eyebrow">Your Infotris account</p>
+          <h1>Welcome, {displayName}</h1>
+          <p>{user.email}</p>
+        </div>
+        <button
+          className="button button-quiet"
+          onClick={() => void handleSignOut()}
+          type="button"
+        >
+          Sign out
+        </button>
+      </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white rounded-lg p-4 shadow-sm">
-            <p className="text-sm text-gray-500 uppercase tracking-wider">Level</p>
-            <p className="text-2xl font-bold mt-1">{stats.level}</p>
+      {error && (
+        <p className="notice notice-error" role="alert">
+          {error} Existing account progress has not been changed.
+        </p>
+      )}
+      {signOutError && (
+        <p className="notice notice-error" role="alert">
+          {signOutError}
+        </p>
+      )}
+
+      <section aria-labelledby="stats-title" className="dashboard-section">
+        <h2 id="stats-title">Saved progress</h2>
+        <div className="stats-grid">
+          <div className="stat-card">
+            <span>Level</span>
+            <strong>{displayValue(stats?.level)}</strong>
           </div>
-          <div className="bg-white rounded-lg p-4 shadow-sm">
-            <p className="text-sm text-gray-500 uppercase tracking-wider">XP</p>
-            <p className="text-2xl font-bold mt-1">{stats.xp}</p>
+          <div className="stat-card">
+            <span>Experience points</span>
+            <strong>{displayValue(stats?.xp)}</strong>
           </div>
-          <div className="bg-white rounded-lg p-4 shadow-sm">
-            <p className="text-sm text-gray-500 uppercase tracking-wider">Streak</p>
-            <p className="text-2xl font-bold mt-1">{stats.streak} days</p>
+          <div className="stat-card">
+            <span>Learning streak</span>
+            <strong>
+              {stats?.streak == null
+                ? "Not recorded"
+                : `${displayValue(stats.streak)} days`}
+            </strong>
           </div>
-          <div className="bg-white rounded-lg p-4 shadow-sm">
-            <p className="text-sm text-gray-500 uppercase tracking-wider">Coins</p>
-            <p className="text-2xl font-bold mt-1">{stats.coins}</p>
+          <div className="stat-card">
+            <span>Coins</span>
+            <strong>{displayValue(stats?.coins)}</strong>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section aria-labelledby="learning-title" className="dashboard-section">
+        <h2 id="learning-title">Learning trail</h2>
+        <div className="learning-grid">
+          <div className="learning-card">
+            <span>Current trail</span>
+            <strong>{readableLabel(learning?.currentTrail ?? profile?.currentTrail ?? null)}</strong>
+          </div>
+          <div className="learning-card">
+            <span>Current lesson</span>
+            <strong>{readableLabel(learning?.currentLesson ?? profile?.currentLesson ?? null)}</strong>
+          </div>
+          <div className="learning-card">
+            <span>Completed items</span>
+            <strong>
+              {learning?.completedItems === null ||
+              learning?.completedItems === undefined
+                ? "Not recorded"
+                : displayValue(learning.completedItems)}
+            </strong>
+          </div>
+        </div>
+        {!learning && !profile?.currentTrail && (
+          <div className="empty-progress">
+            <p>
+              No learning progress is saved on this account yet. Your dashboard
+              reads your existing account data and does not create or replace
+              progress automatically.
+            </p>
+          </div>
+        )}
+      </section>
+    </div>
   );
-};
+}

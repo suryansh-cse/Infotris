@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suryansh-cse.github.io/Infotris/sitemap.xml
