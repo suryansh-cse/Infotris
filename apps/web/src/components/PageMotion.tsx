@@ -19,9 +19,7 @@ export default function PageMotion({
 
   useEffect(() => {
     const page = pageRef.current;
-    if (!page) {
-      return;
-    }
+    if (!page) return;
 
     const revealTargets = page.querySelectorAll<HTMLElement>(
       "[data-motion-reveal]",
@@ -31,13 +29,21 @@ export default function PageMotion({
     ).matches;
 
     if (reducedMotion || !("IntersectionObserver" in window)) {
-      revealTargets.forEach((target) =>
-        target.classList.add("motion-visible"),
-      );
+      revealTargets.forEach((el) => el.classList.add("motion-visible"));
       return;
     }
 
     page.dataset.motionReady = "true";
+
+    // Stagger: assign --motion-index to each reveal target within its parent group
+    const groups = new Map<Element, number>();
+    revealTargets.forEach((el) => {
+      const parent = el.parentElement ?? page;
+      const idx = (groups.get(parent) ?? 0);
+      el.style.setProperty("--motion-index", String(idx));
+      groups.set(parent, idx + 1);
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -47,11 +53,43 @@ export default function PageMotion({
           }
         });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.07 },
     );
 
-    revealTargets.forEach((target) => observer.observe(target));
+    revealTargets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
+  }, []);
+
+  // Active-state ripple: add .motion-active on pointerdown, remove on pointerup/leave
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+
+    function handleDown(e: PointerEvent) {
+      const target = (e.target as Element).closest(
+        ".button, .nav-cta, .principle-card, .stat-card, .learning-card",
+      ) as HTMLElement | null;
+      if (!target) return;
+      target.classList.add("motion-active");
+      target.style.setProperty("--ripple-x", `${e.offsetX}px`);
+      target.style.setProperty("--ripple-y", `${e.offsetY}px`);
+    }
+
+    function handleUp(e: PointerEvent) {
+      const target = (e.target as Element).closest(
+        ".button, .nav-cta, .principle-card, .stat-card, .learning-card",
+      ) as HTMLElement | null;
+      if (target) target.classList.remove("motion-active");
+    }
+
+    page.addEventListener("pointerdown", handleDown);
+    page.addEventListener("pointerup", handleUp);
+    page.addEventListener("pointerleave", handleUp, { capture: true });
+    return () => {
+      page.removeEventListener("pointerdown", handleDown);
+      page.removeEventListener("pointerup", handleUp);
+      page.removeEventListener("pointerleave", handleUp, { capture: true });
+    };
   }, []);
 
   return (

@@ -9,14 +9,14 @@ export default function AppHeader() {
           alt=""
           className="brand-mark"
           height={40}
-          src="/Infotris/infotris-logo.svg"
+          src="/infotris-logo.svg"
           unoptimized
           width={40}
         />
         <span>Infotris</span>
       </Link>
       <nav aria-label="Main navigation" className="site-nav">
-        <Link href="/auth/signin/" prefetch={false}>Sign in</Link>
+        <Link className="nav-link" href="/auth/signin/" prefetch={false}>Sign in</Link>
         <Link className="nav-cta" href="/auth/signup/" prefetch={false}>
           Get started
         </Link>

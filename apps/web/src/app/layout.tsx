@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AppFooter from "@/components/AppFooter";
 import AppHeader from "@/components/AppHeader";
 import RouteTransition from "@/components/RouteTransition";
+import ScrollClass from "@/components/ScrollClass";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AppHeader />
+        <ScrollClass />
         <main>
           <RouteTransition>{children}</RouteTransition>
         </main>
