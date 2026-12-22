@@ -1,6 +1,6 @@
 import type { ChatMessage } from "@/lib/ai-client";
 
-export type WorkspaceMode = "simple" | "development";
+export type WorkspaceMode = "simple" | "development" | "learning";
 
 export interface WorkspaceMessage {
   id: string;

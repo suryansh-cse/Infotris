@@ -59,6 +59,32 @@ export default function WorkspacePageClient() {
   const displayName = user.displayName || user.email || "Learner";
   const email = user.email || "Signed-in account";
 
+  const modePanel = mode === "simple"
+    ? <ConversationPanel
+        configured={AI_BACKEND_CONFIGURED}
+        error={conversation.error}
+        input={conversation.input}
+        isSending={conversation.isSending}
+        layout="simple"
+        messages={conversation.messages}
+        onSend={conversation.send}
+        onStop={conversation.stop}
+        setInput={conversation.setInput}
+      />
+    : mode === "learning"
+      ? <ConversationPanel
+          configured={AI_BACKEND_CONFIGURED}
+          error={conversation.error}
+          input={conversation.input}
+          isSending={conversation.isSending}
+          layout="learning"
+          messages={conversation.messages}
+          onSend={conversation.send}
+          onStop={conversation.stop}
+          setInput={conversation.setInput}
+        />
+      : null // Development mode is handled separately
+
   return (
     <PageMotion variant="workspace">
       <div className={`workspace-shell${isSidebarCollapsed ? " workspace-shell--collapsed" : ""}`}>
@@ -89,26 +115,16 @@ export default function WorkspacePageClient() {
             </button>
             <div className="workspace-topbar-title">
               <span className="workspace-topbar-kicker">INFOTRIS / WORKSPACE</span>
-              <span>{mode === "simple" ? "Simple mode" : "Development mode"}</span>
+              <span>{mode === "simple" ? "Simple mode" : mode === "development" ? "Development mode" : "Learning mode"}</span>
             </div>
             <span className="workspace-privacy-label">
               <span aria-hidden="true" /> Private session
             </span>
           </header>
 
-          {mode === "simple" ? (
-            <ConversationPanel
-              configured={AI_BACKEND_CONFIGURED}
-              error={conversation.error}
-              input={conversation.input}
-              isSending={conversation.isSending}
-              layout="simple"
-              messages={conversation.messages}
-              onSend={conversation.send}
-              onStop={conversation.stop}
-              setInput={conversation.setInput}
-            />
-          ) : (
+          {mode !== "development" && modePanel}
+
+          {mode === "development" && (
             <DevelopmentWorkspace
               configured={AI_BACKEND_CONFIGURED}
               error={conversation.error}

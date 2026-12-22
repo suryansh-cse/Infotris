@@ -113,6 +113,18 @@ export default function WorkspaceSidebar({
             <span aria-hidden="true" className="workspace-mode-icon">&lt;/&gt;</span>
             <span className="workspace-sidebar-label">Development mode</span>
           </button>
+          <button
+            aria-current={mode === "learning" ? "page" : undefined}
+            className={`workspace-mode-link${mode === "learning" ? " is-active" : ""}`}
+            onClick={() => {
+              onModeChange("learning");
+              onCloseMobile();
+            }}
+            type="button"
+          >
+            <span aria-hidden="true" className="workspace-mode-icon">📚</span>
+            <span className="workspace-sidebar-label">Learning mode</span>
+          </button>
         </nav>
 
         <div className="workspace-history">

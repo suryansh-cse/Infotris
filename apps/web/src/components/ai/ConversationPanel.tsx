@@ -25,10 +25,20 @@ const STARTERS = [
     prompt: "Help me explore this idea and identify the key questions to ask.",
     icon: "04",
   },
+  {
+    label: "Explain simply",
+    prompt: "Explain this concept as if I'm five years old.",
+    icon: "05",
+  },
+  {
+    label: "Find mistake",
+    prompt: "Review this code/error and help me find what's wrong.",
+    icon: "06",
+  },
 ];
 
 interface ConversationPanelProps {
-  layout: "simple" | "development";
+  layout: "simple" | "development" | "learning";
   messages: WorkspaceMessage[];
   input: string;
   setInput: (value: string) => void;
@@ -188,6 +198,43 @@ export default function ConversationPanel({
               <p className="welcome-supporting-copy">
                 Ask about the code you choose to include. Infotris does not receive your project files automatically.
               </p>
+            )}
+            {layout === "learning" && (
+              <div className="welcome-card-grid">
+                <p className="welcome-supporting-copy">
+                  Choose a learning focus below to get started.
+                </p>
+                <button
+                  className="welcome-card"
+                  key="learn-concept"
+                  onClick={() => chooseStarter("Teach me a technical concept with a clear example.")}
+                  type="button"
+                >
+                  <span className="welcome-card-index">01</span>
+                  <span>Concept</span>
+                  <span aria-hidden="true" className="welcome-card-arrow">↗</span>
+                </button>
+                <button
+                  className="welcome-card"
+                  key="learn-project"
+                  onClick={() => chooseStarter("Help me plan and build a small project, one step at a time.")}
+                  type="button"
+                >
+                  <span className="welcome-card-index">02</span>
+                  <span>Project</span>
+                  <span aria-hidden="true" className="welcome-card-arrow">↗</span>
+                </button>
+                <button
+                  className="welcome-card"
+                  key="learn-debug"
+                  onClick={() => chooseStarter("Help me find the root cause of this bug and explain how to fix it.")}
+                  type="button"
+                >
+                  <span className="welcome-card-index">03</span>
+                  <span>Debug</span>
+                  <span aria-hidden="true" className="welcome-card-arrow">↗</span>
+                </button>
+              </div>
             )}
           </div>
         ) : (

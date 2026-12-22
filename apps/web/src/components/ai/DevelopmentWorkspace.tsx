@@ -25,7 +25,7 @@ interface DevelopmentWorkspaceProps {
   setSelectedFileId: React.Dispatch<React.SetStateAction<string | null>>;
   messages: WorkspaceMessage[];
   input: string;
-  setInput: (value: string) => void;
+  setInput: React.Dispatch<React.SetStateAction<string>>;
   isSending: boolean;
   error: string | null;
   configured: boolean;
@@ -177,7 +177,7 @@ export default function DevelopmentWorkspace({
       clipped,
       "```",
     ].join("\n");
-    setInput((current) => [current.trim(), context].filter(Boolean).join("\n\n"));
+    setInput((current: string) => [current.trim(), context].filter(Boolean).join("\n\n"));
     setContextNotice(
       content.length > maxContextLength
         ? "The selected context was limited to 12,000 characters and added to your prompt."
