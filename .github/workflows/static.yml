@@ -46,7 +46,10 @@ jobs:
             fi
           done
           if [ "${#missing[@]}" -gt 0 ]; then
-            printf 'Firebase account features will be disabled until these repository variables are set: %s\n' "${missing[*]}"
+            printf 'Missing Firebase repository variables: %s\n' "${missing[*]}"
+            exit 1
+          else
+            echo 'All seven Firebase configuration variables are available.'
           fi
       - name: Install dependencies
         working-directory: apps/web
