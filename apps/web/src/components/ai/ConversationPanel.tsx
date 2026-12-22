@@ -25,16 +25,6 @@ const STARTERS = [
     prompt: "Help me explore this idea and identify the key questions to ask.",
     icon: "04",
   },
-  {
-    label: "Explain simply",
-    prompt: "Explain this concept as if I'm five years old.",
-    icon: "05",
-  },
-  {
-    label: "Find mistake",
-    prompt: "Review this code/error and help me find what's wrong.",
-    icon: "06",
-  },
 ];
 
 interface ConversationPanelProps {
@@ -144,9 +134,9 @@ export default function ConversationPanel({
       <header className="conversation-panel-header">
         <div>
           <p className="workspace-eyebrow">
-            {layout === "simple" ? "Simple mode" : "Development assistant"}
+            {layout === "simple" ? "Simple mode" : layout === "development" ? "Development assistant" : "Learning assistant"}
           </p>
-          <h1>{layout === "simple" ? "Your next idea starts here." : "Ask Infotris AI"}</h1>
+          <h1>{layout === "simple" ? "Your next idea starts here." : layout === "development" ? "Ready to code?" : "Learn with Infotris AI"}</h1>
         </div>
         {isSending && (
           <span aria-live="polite" className="generation-status">
@@ -236,6 +226,21 @@ export default function ConversationPanel({
                 </button>
               </div>
             )}
+            {layout === "simple" && (
+              <p className="welcome-subtle-copy">
+                Quick questions, quick answers. No setup needed.
+              </p>
+            )}
+            {layout === "development" && (
+              <p className="welcome-subtle-copy">
+                Temporary workspace · nothing is uploaded or saved.
+              </p>
+            )}
+            {layout === "learning" && (
+              <p className="welcome-subtle-copy">
+                Your learning journey, saved to your account.
+              </p>
+            )}
           </div>
         ) : (
           <div className="conversation-messages">
@@ -304,7 +309,13 @@ export default function ConversationPanel({
           maxLength={32000}
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask a question or describe what you want to build..."
+          placeholder={
+            layout === "simple"
+              ? "Ask a question..."
+              : layout === "development"
+                ? "Describe what you want to build or explain..."
+                : "Choose a learning focus or ask a concept question..."
+          }
           ref={textareaRef}
           rows={1}
           value={input}

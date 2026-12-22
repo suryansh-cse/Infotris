@@ -110,7 +110,7 @@ export default function WorkspaceSidebar({
             }}
             type="button"
           >
-            <span aria-hidden="true" className="workspace-mode-icon">&lt;/&gt;</span>
+            <span aria-hidden="true" className="workspace-mode-icon">🖥️</span>
             <span className="workspace-sidebar-label">Development mode</span>
           </button>
           <button

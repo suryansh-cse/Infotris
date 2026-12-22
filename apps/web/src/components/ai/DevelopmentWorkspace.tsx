@@ -344,7 +344,7 @@ export default function DevelopmentWorkspace({
                   <span>{activeFile.name}</span>
                   {activeFile.changed && <span className="editor-unsaved-label">Unsaved</span>}
                 </div>
-                <div className="editor-actions">
+                <div className="editor-language-actions">
                   <label className="visually-hidden" htmlFor="editor-language">
                     Editor language
                   </label>
@@ -373,10 +373,10 @@ export default function DevelopmentWorkspace({
                   >
                     Add selection to prompt
                   </button>
-                  <button onClick={addCurrentFile} type="button">
-                    Add file to prompt
-                  </button>
                 </div>
+                <button onClick={addCurrentFile} type="button">
+                  Add file to prompt
+                </button>
               </div>
               <CodeEditor
                 fileId={activeFile.id}

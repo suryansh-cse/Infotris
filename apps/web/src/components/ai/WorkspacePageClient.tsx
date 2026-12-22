@@ -83,7 +83,7 @@ export default function WorkspacePageClient() {
           onStop={conversation.stop}
           setInput={conversation.setInput}
         />
-      : null // Development mode is handled separately
+      : mode === "development" ? null : null // Development mode handled separately
 
   return (
     <PageMotion variant="workspace">
