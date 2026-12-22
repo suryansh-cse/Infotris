@@ -29,8 +29,7 @@ export default function PageMotion({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    // Dashboard: make content immediately visible; no observer needed
-    if (variant === "dashboard") {
+    if ((variant as string) === "dashboard") {
       revealTargets.forEach((el) => el.classList.add("motion-visible"));
       return;
     }
@@ -97,7 +96,7 @@ export default function PageMotion({
       page.removeEventListener("pointerup", handleUp);
       page.removeEventListener("pointerleave", handleUp, { capture: true });
     };
-  }, []);
+  }, [variant]);
 
   return (
     <div
