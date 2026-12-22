@@ -29,6 +29,12 @@ export default function PageMotion({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    // Dashboard: make content immediately visible; no observer needed
+    if (variant === "dashboard") {
+      revealTargets.forEach((el) => el.classList.add("motion-visible"));
+      return;
+    }
+
     if (reducedMotion || !("IntersectionObserver" in window)) {
       revealTargets.forEach((el) => el.classList.add("motion-visible"));
       return;
@@ -59,7 +65,7 @@ export default function PageMotion({
 
     revealTargets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [variant]);
 
   // Active-state ripple: add .motion-active on pointerdown, remove on pointerup/leave
   useEffect(() => {
