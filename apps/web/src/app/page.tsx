@@ -40,7 +40,7 @@ export default function Home() {
           </p>
           <div className="button-row" data-motion-reveal="rise">
             <Link className="button button-primary" href="/auth/signup/" prefetch={false}>
-              Create your account
+              Create your free account
             </Link>
             <Link className="button button-secondary" href="/auth/signin/" prefetch={false}>
               Sign in
