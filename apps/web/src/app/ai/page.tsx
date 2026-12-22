@@ -248,7 +248,7 @@ export default function AIWorkspacePage() {
               <textarea
                 aria-label="Message to Infotris AI"
                 className="ai-input"
-                disabled={isSending && !abortRef.current}
+                disabled={isSending}
                 maxLength={8000}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
