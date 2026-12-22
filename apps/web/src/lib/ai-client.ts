@@ -130,6 +130,7 @@ export async function streamMessage(
 
   const decoder = new TextDecoder();
   let buffer = "";
+  let receivedDone = false;
   let finalMeta = { conversation_id: "", model_used: "", provider: "" };
 
   while (true) {
@@ -145,24 +146,33 @@ export async function streamMessage(
       const json = line.slice(6).trim();
       if (!json) continue;
 
+      let chunk: StreamChunk;
       try {
-        const chunk = JSON.parse(json) as StreamChunk;
-        if (chunk.type === "delta") {
-          onDelta(chunk.content);
-        } else if (chunk.type === "done") {
-          finalMeta = {
-            conversation_id: chunk.conversation_id,
-            model_used: chunk.model_used,
-            provider: chunk.provider,
-          };
-        } else if (chunk.type === "error") {
-          throw new AIClientError(chunk.content || "Stream error.");
+        chunk = JSON.parse(json) as StreamChunk;
+      } catch {
+        throw new AIClientError("The AI service returned an invalid streaming response.");
+      }
+
+      if (chunk.type === "delta") {
+        onDelta(chunk.content);
+      } else if (chunk.type === "done") {
+        if (!chunk.conversation_id) {
+          throw new AIClientError("The AI service ended the response without a conversation ID.");
         }
-      } catch (e) {
-        if (e instanceof AIClientError) throw e;
-        // Malformed JSON in a delta — skip silently
+        receivedDone = true;
+        finalMeta = {
+          conversation_id: chunk.conversation_id,
+          model_used: chunk.model_used,
+          provider: chunk.provider,
+        };
+      } else if (chunk.type === "error") {
+        throw new AIClientError(chunk.content || "Stream error.");
       }
     }
+  }
+
+  if (!receivedDone) {
+    throw new AIClientError("The AI stream ended before the response was complete.");
   }
 
   return finalMeta;

@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
-import AppFooter from "@/components/AppFooter";
-import AppHeader from "@/components/AppHeader";
-import FaviconSwitcher from "@/components/FaviconSwitcher";
-import RouteTransition from "@/components/RouteTransition";
-import ScrollClass from "@/components/ScrollClass";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import AppChrome from "@/components/AppChrome";
 import ThemeProvider from "@/components/ThemeProvider";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Infotris | Learn · Build · Grow",
@@ -64,15 +73,9 @@ export default function RootLayout({
         {/* Fallback for browsers that don't support media on <link rel="icon"> */}
         <link rel="icon" type="image/svg+xml" href="/infotris-logo.svg" />
       </head>
-      <body>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
         <ThemeProvider>
-          <AppHeader />
-          <ScrollClass />
-          <FaviconSwitcher />
-          <main>
-            <RouteTransition>{children}</RouteTransition>
-          </main>
-          <AppFooter />
+          <AppChrome>{children}</AppChrome>
         </ThemeProvider>
       </body>
     </html>

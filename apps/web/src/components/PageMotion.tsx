@@ -5,6 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 export type MotionVariant =
   | "home"
   | "dashboard"
+  | "workspace"
   | "auth-signin"
   | "auth-signup";
 
