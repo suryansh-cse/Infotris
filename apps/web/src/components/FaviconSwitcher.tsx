@@ -22,8 +22,8 @@ export default function FaviconSwitcher() {
   useEffect(() => {
     const href =
       preference === "light"
-        ? "/infotris-favicon-light.svg"
-        : "/infotris-logo.svg";
+        ? "/Infotris/infotris-favicon-light.svg"
+        : "/Infotris/infotris-logo.svg";
 
     const busted = `${href}?v=${preference}`;
 

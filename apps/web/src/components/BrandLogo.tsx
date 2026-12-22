@@ -37,7 +37,7 @@ export default function BrandLogo({
         className="brand-mark brand-mark--dark"
         height={size}
         priority
-        src="/infotris-logo.svg"
+        src="/Infotris/infotris-logo.svg"
         style={{ opacity: isDark ? 1 : 0, position: "absolute", transition: "opacity 220ms ease" }}
         unoptimized
         width={size}
@@ -49,7 +49,7 @@ export default function BrandLogo({
         className="brand-mark brand-mark--light"
         height={size}
         priority
-        src="/infotris-logo-light.svg"
+        src="/Infotris/infotris-logo-light.svg"
         style={{ opacity: isDark ? 0 : 1, position: "absolute", transition: "opacity 220ms ease" }}
         unoptimized
         width={size}

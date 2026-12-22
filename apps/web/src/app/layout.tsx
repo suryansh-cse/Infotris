@@ -61,17 +61,17 @@ export default function RootLayout({
         <link
           rel="icon"
           type="image/svg+xml"
-          href="/infotris-logo.svg"
+          href="/Infotris/infotris-logo.svg"
           media="(prefers-color-scheme: dark)"
         />
         <link
           rel="icon"
           type="image/svg+xml"
-          href="/infotris-favicon-light.svg"
+          href="/Infotris/infotris-favicon-light.svg"
           media="(prefers-color-scheme: light)"
         />
         {/* Fallback for browsers that don't support media on <link rel="icon"> */}
-        <link rel="icon" type="image/svg+xml" href="/infotris-logo.svg" />
+        <link rel="icon" type="image/svg+xml" href="/Infotris/infotris-logo.svg" />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
         <ThemeProvider>
