@@ -38,6 +38,14 @@ export default function Home() {
             understand difficult ideas, work through mistakes, and build
             practical engineering skills.
           </p>
+          <div>
+            <p className="ai-messaging" data-motion-reveal="rise">
+              Learn with AI. Build with AI. Work with AI.
+            </p>
+            <p className="ai-messaging-subtle" data-motion-reveal="rise">
+              Build with AI to learn. Work with AI.
+            </p>
+          </div>
           <div className="button-row" data-motion-reveal="rise">
             <Link className="button button-primary" href="/auth/signup/" prefetch={false}>
               Create your free account
