@@ -7,12 +7,10 @@ export type MotionVariant =
   | "dashboard"
   | "workspace"
   | "auth-signin"
-  | "auth-signup";
+  | "auth-signup"
+  | "about";
 
-export default function PageMotion({
-  children,
-  variant,
-}: {
+export default function PageMotion({ children, variant }: {
   children: ReactNode;
   variant: MotionVariant;
 }) {

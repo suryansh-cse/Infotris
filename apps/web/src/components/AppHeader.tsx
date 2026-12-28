@@ -45,6 +45,9 @@ export default function AppHeader() {
             <Link className="nav-cta" href="/auth/signup/" prefetch={false}>
               Get started
             </Link>
+            <Link className="about-nav-link" href="/about/" prefetch={false}>
+              About
+            </Link>
           </>
         ) : navState === "signed-in" ? (
           // Signed in: show user actions
@@ -70,6 +73,9 @@ export default function AppHeader() {
             >
               Sign out
             </button>
+            <Link className="about-nav-link" href="/about/" prefetch={false}>
+              About
+            </Link>
           </>
         ) : (
           // Signed out: show Sign in / Get started
@@ -79,6 +85,9 @@ export default function AppHeader() {
             </Link>
             <Link className="nav-cta" href="/auth/signup/" prefetch={false}>
               Get started
+            </Link>
+            <Link className="about-nav-link" href="/about/" prefetch={false}>
+              About
             </Link>
           </>
         )}
