@@ -14,11 +14,7 @@ const AI_BACKEND_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_AI_BACKEND_URL);
 
 export default function WorkspacePageClient() {
   const router = useRouter();
-  const {
-    user,
-    isLoading,
-    signOut,
-  } = useUserState();
+  const { user, isLoading, signOut } = useUserState();
   const conversation = useAIConversation();
   const [mode, setMode] = useState<WorkspaceMode>("simple");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -83,11 +79,42 @@ export default function WorkspacePageClient() {
           onStop={conversation.stop}
           setInput={conversation.setInput}
         />
-      : mode === "development" ? null : null // Development mode handled separately
+      : null;
+
+  // Development mode: render both ConversationPanel and DevelopmentWorkspace in split layout
+  const developmentPanel = mode === "development" ? (
+    <>
+      <ConversationPanel
+        configured={AI_BACKEND_CONFIGURED}
+        error={conversation.error}
+        input={conversation.input}
+        isSending={conversation.isSending}
+        layout="development"
+        messages={conversation.messages}
+        onSend={conversation.send}
+        onStop={conversation.stop}
+        setInput={conversation.setInput}
+      />
+      <DevelopmentWorkspace
+        configured={AI_BACKEND_CONFIGURED}
+        error={conversation.error}
+        files={files}
+        input={conversation.input}
+        isSending={conversation.isSending}
+        messages={conversation.messages}
+        onSend={conversation.send}
+        onStop={conversation.stop}
+        selectedFileId={selectedFileId}
+        setFiles={setFiles}
+        setInput={conversation.setInput}
+        setSelectedFileId={setSelectedFileId}
+      />
+    </>
+  ) : null;
 
   return (
     <PageMotion variant="workspace">
-      <div className={`workspace-shell${isSidebarCollapsed ? " workspace-shell--collapsed" : ""}`}>
+      <div className={`workspace-shell${isSidebarCollapsed ? " workspace-shell--collapsed" : ""} ${mode === "development" ? " workspace-shell--development" : ""}`}>
         <WorkspaceSidebar
           displayName={displayName}
           email={email}
@@ -111,7 +138,7 @@ export default function WorkspacePageClient() {
               onClick={() => setIsMobileSidebarOpen(true)}
               type="button"
             >
-              <span aria-hidden="true">☰</span>
+              <span aria-hidden="true">?</span>
             </button>
             <div className="workspace-topbar-title">
               <span className="workspace-topbar-kicker">INFOTRIS / WORKSPACE</span>
@@ -123,23 +150,7 @@ export default function WorkspacePageClient() {
           </header>
 
           {mode !== "development" && modePanel}
-
-          {mode === "development" && (
-            <DevelopmentWorkspace
-              configured={AI_BACKEND_CONFIGURED}
-              error={conversation.error}
-              files={files}
-              input={conversation.input}
-              isSending={conversation.isSending}
-              messages={conversation.messages}
-              onSend={conversation.send}
-              onStop={conversation.stop}
-              selectedFileId={selectedFileId}
-              setFiles={setFiles}
-              setInput={conversation.setInput}
-              setSelectedFileId={setSelectedFileId}
-            />
-          )}
+          {developmentPanel}
         </div>
       </div>
     </PageMotion>
