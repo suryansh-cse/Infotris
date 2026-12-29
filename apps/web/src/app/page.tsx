@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageMotion from "@/components/PageMotion";
@@ -78,23 +79,21 @@ export default function Home() {
             className="hero-flow-svg"
             viewBox="0 0 440 200"
           >
-            <!-- Ecosystem flow paths -->
-            <g class="flow-paths">
+            <g className="flow-paths">
               <path d="M30 40 C100 30, 220 50, 330 70" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
               <path d="M30 90 C100 80, 220 100, 330 110" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
               <path d="M30 140 C100 130, 220 150, 330 160" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
               <path d="M30 190 C100 180, 220 190, 330 170" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
             </g>
             
-            <!-- Glowing pulse animation -->
-            <g class="flow-pulse">
+            <g className="flow-pulse">
               <path
                 d="M30 40 C100 30, 220 50, 330 70"
                 stroke="#9a83ff"
                 stroke-width="2"
                 fill="none"
                 stroke-linecap="round"
-                class="pulse-path pulse-path-1"
+                className="pulse-path pulse-path-1"
               />
               <path
                 d="M30 90 C100 80, 220 100, 330 110"
@@ -102,7 +101,7 @@ export default function Home() {
                 stroke-width="2"
                 fill="none"
                 stroke-linecap="round"
-                class="pulse-path pulse-path-2"
+                className="pulse-path pulse-path-2"
               />
               <path
                 d="M30 140 C100 130, 220 150, 330 160"
@@ -110,7 +109,7 @@ export default function Home() {
                 stroke-width="2"
                 fill="none"
                 stroke-linecap="round"
-                class="pulse-path pulse-path-3"
+                className="pulse-path pulse-path-3"
               />
               <path
                 d="M30 190 C100 180, 220 190, 330 170"
@@ -118,12 +117,11 @@ export default function Home() {
                 stroke-width="2"
                 fill="none"
                 stroke-linecap="round"
-                class="pulse-path pulse-path-4"
+                className="pulse-path pulse-path-4"
               />
             </g>
             
-            <!-- Nodes -->
-            <g class="flow-nodes">
+            <g className="flow-nodes">
               <circle cx="30" cy="40" r="8" data-node="learn" />
               <circle cx="100" cy="30" r="8" data-node="understand" />
               <circle cx="220" cy="50" r="8" data-node="practise" />
@@ -134,8 +132,7 @@ export default function Home() {
               <circle cx="330" cy="160" r="8" data-node="grow" />
             </g>
             
-            <!-- Node labels -->
-            <g class="flow-labels">
+            <g className="flow-labels">
               <text x="30" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Learn</text>
               <text x="100" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Understand</text>
               <text x="220" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Practise</text>
@@ -147,7 +144,6 @@ export default function Home() {
             </g>
           </svg>
           
-          <!-- Preview captions below each node group -->
           <div className="hero-flow-captions">
             <div className="hero-flow-caption" data-stage="learn">
               <strong>Learn</strong> — Explore new concepts with guided tutorials and AI-powered explanations

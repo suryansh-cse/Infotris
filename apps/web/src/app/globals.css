@@ -1720,7 +1720,6 @@ main { min-height: calc(100vh - 160px); }
   .loading-orbit, .status-dot { animation: none !important; }
   .hero-card::before { display: none; }
   .loop-connector { transform: scaleY(1); animation: none; }
-}
 
 /* ─────────────────────────────────────────────
    AI WORKSPACE
