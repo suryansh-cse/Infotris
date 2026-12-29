@@ -114,7 +114,7 @@ export default function WorkspacePageClient() {
 
   return (
     <PageMotion variant="workspace">
-      <div className={`workspace-shell${isSidebarCollapsed ? " workspace-shell--collapsed" : ""} ${mode === "development" ? " workspace-shell--development" : ""}`}>
+      <div className="workspace-shell" style={{display: 'flex', flexDirection: 'row', width: '100vw', height: '100vh', overflow: 'hidden'}}>
         <WorkspaceSidebar
           displayName={displayName}
           email={email}
@@ -130,8 +130,8 @@ export default function WorkspacePageClient() {
           signOutError={signOutError}
         />
 
-        <div className="workspace-main">
-          <header className="workspace-topbar">
+        <div className="workspace-main" style={{flex: '1', minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto'}}>
+          <header className="workspace-topbar" style={{width: '100%'}}>
             <button
               aria-label="Open workspace navigation"
               className="workspace-mobile-menu"
@@ -150,7 +150,7 @@ export default function WorkspacePageClient() {
           </header>
 
           {mode !== "development" && (
-            <div className="max-w-3xl mx-auto w-full">
+            <div className="max-w-768 mx-auto w-full" style={{width: '100%', margin: '0 auto', padding: '32px 24px'}}>
               {modePanel}
             </div>
           )}
