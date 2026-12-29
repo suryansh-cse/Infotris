@@ -149,7 +149,11 @@ export default function WorkspacePageClient() {
             </span>
           </header>
 
-          {mode !== "development" && modePanel}
+          {mode !== "development" && (
+            <div className="max-w-3xl mx-auto w-full">
+              {modePanel}
+            </div>
+          )}
           {developmentPanel}
         </div>
       </div>
