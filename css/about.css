@@ -10,6 +10,13 @@ body.page-about {
   overflow-x: hidden;
 }
 
+/* About page wrapper — centered container with proper vertical spacing */
+.about-page-wrapper {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 96px 24px 80px;
+}
+
 /* -------------------------------------------------------
    SECTION 01: Hero - Beyond Learning
    ------------------------------------------------------- */
