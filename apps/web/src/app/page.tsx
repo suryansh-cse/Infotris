@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import PageMotion from "@/components/PageMotion";
 
 const principles = [
@@ -23,6 +24,9 @@ const principles = [
 ];
 
 export default function Home() {
+  const pathname = usePathname();
+  const isSignedIn = pathname !== "/auth/signin/" && pathname !== "/auth/signup/";
+
   return (
     <PageMotion variant="home">
       <div className="page-shell">
@@ -30,29 +34,33 @@ export default function Home() {
         <div className="hero-copy" data-motion-reveal="rise">
           <p className="eyebrow" data-motion-reveal="rise">Learn · Build · Grow</p>
           <h1 data-motion-reveal="rise">
-            Make technical learning
-            <span> clear, practical, and yours.</span>
+            Build with AI to learn. Work with AI.
           </h1>
           <p className="hero-description" data-motion-reveal="rise">
-            Infotris is a learning platform for university students who want to
-            understand difficult ideas, work through mistakes, and build
-            practical engineering skills.
+            An interactive learning platform that turns knowledge into understanding and ideas into real projects.
           </p>
           <div>
             <p className="ai-messaging" data-motion-reveal="rise">
-              Learn with AI. Build with AI. Work with AI.
-            </p>
-            <p className="ai-messaging-subtle" data-motion-reveal="rise">
               Build with AI to learn. Work with AI.
             </p>
           </div>
           <div className="button-row" data-motion-reveal="rise">
-            <Link className="button button-primary" href="/auth/signup/" prefetch={false}>
-              Create your free account
-            </Link>
-            <Link className="button button-secondary" href="/auth/signin/" prefetch={false}>
-              Sign in
-            </Link>
+            {isSignedIn ? (
+              <>
+                <Link className="button button-primary" href="/" prefetch={false}>
+                  Open Workspace
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link className="button button-primary" href="/auth/signup/" prefetch={false}>
+                  Create your free account
+                </Link>
+                <Link className="button button-secondary" href="/auth/signin/" prefetch={false}>
+                  Sign in
+                </Link>
+              </>
+            )}
           </div>
           <p className="subtle-copy">
             Already learning with Infotris? Sign in to see the progress saved
@@ -61,57 +69,101 @@ export default function Home() {
         </div>
 
         <div
-          aria-label="The Infotris learning approach"
-          className="hero-card"
+          aria-label="The Infotris learning flow"
+          className="hero-flow"
           data-motion-reveal="float"
         >
           <svg
             aria-hidden="true"
-            className="hero-constellation"
-            viewBox="0 0 500 320"
+            className="hero-flow-svg"
+            viewBox="0 0 440 200"
           >
-            <path d="M40 265C132 230 104 94 222 135S332 251 458 64" />
-            <path d="M50 54C148 117 301 28 451 206" />
-            <circle cx="40" cy="265" r="5" />
-            <circle cx="222" cy="135" r="6" />
-            <circle cx="458" cy="64" r="5" />
-            <circle className="constellation-pulse" cx="451" cy="206" r="4" />
+            <!-- Ecosystem flow paths -->
+            <g class="flow-paths">
+              <path d="M30 40 C100 30, 220 50, 330 70" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M30 90 C100 80, 220 100, 330 110" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M30 140 C100 130, 220 150, 330 160" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M30 190 C100 180, 220 190, 330 170" stroke="#65c6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+            
+            <!-- Glowing pulse animation -->
+            <g class="flow-pulse">
+              <path
+                d="M30 40 C100 30, 220 50, 330 70"
+                stroke="#9a83ff"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                class="pulse-path pulse-path-1"
+              />
+              <path
+                d="M30 90 C100 80, 220 100, 330 110"
+                stroke="#9a83ff"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                class="pulse-path pulse-path-2"
+              />
+              <path
+                d="M30 140 C100 130, 220 150, 330 160"
+                stroke="#9a83ff"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                class="pulse-path pulse-path-3"
+              />
+              <path
+                d="M30 190 C100 180, 220 190, 330 170"
+                stroke="#9a83ff"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                class="pulse-path pulse-path-4"
+              />
+            </g>
+            
+            <!-- Nodes -->
+            <g class="flow-nodes">
+              <circle cx="30" cy="40" r="8" data-node="learn" />
+              <circle cx="100" cy="30" r="8" data-node="understand" />
+              <circle cx="220" cy="50" r="8" data-node="practise" />
+              <circle cx="330" cy="70" r="8" data-node="build" />
+              <circle cx="30" cy="190" r="8" data-node="grow" />
+              <circle cx="100" cy="180" r="8" data-node="grow" />
+              <circle cx="220" cy="150" r="8" data-node="grow" />
+              <circle cx="330" cy="160" r="8" data-node="grow" />
+            </g>
+            
+            <!-- Node labels -->
+            <g class="flow-labels">
+              <text x="30" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Learn</text>
+              <text x="100" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Understand</text>
+              <text x="220" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Practise</text>
+              <text x="330" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Build</text>
+              <text x="30" y="205" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Grow</text>
+              <text x="100" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Grow</text>
+              <text x="220" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Grow</text>
+              <text x="330" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#9a83ff" letter-spacing="0.08em">Grow</text>
+            </g>
           </svg>
-          <div className="hero-card-top">
-            <span className="status-dot" aria-hidden="true" />
-            <span>A more intentional way to learn</span>
-          </div>
-          <div className="learning-loop">
-            <div className="loop-step" data-motion-reveal="rise">
-              <span className="loop-index">1</span>
-              <div>
-                <strong>Start with the why</strong>
-                <p>Build understanding before memorizing steps.</p>
-              </div>
+          
+          <!-- Preview captions below each node group -->
+          <div className="hero-flow-captions">
+            <div className="hero-flow-caption" data-stage="learn">
+              <strong>Learn</strong> — Explore new concepts with guided tutorials and AI-powered explanations
             </div>
-            <div className="loop-connector" aria-hidden="true" />
-            <div className="loop-step" data-motion-reveal="rise">
-              <span className="loop-index">2</span>
-              <div>
-                <strong>Try, notice, adjust</strong>
-                <p>Treat mistakes as useful information.</p>
-              </div>
+            <div className="hero-flow-caption" data-stage="understand">
+              <strong>Understand</strong> — Connect the dots with AI-assisted concept mapping
             </div>
-            <div className="loop-connector" aria-hidden="true" />
-            <div className="loop-step" data-motion-reveal="rise">
-              <span className="loop-index">3</span>
-              <div>
-                <strong>Put ideas to work</strong>
-                <p>Carry concepts into practical projects.</p>
-              </div>
+            <div className="hero-flow-caption" data-stage="practise">
+              <strong>Practise</strong> — Build skill through hands-on challenges with instant feedback
             </div>
-          </div>
-          <div className="hero-card-footer">
-            <span>Curiosity</span>
-            <span aria-hidden="true">/</span>
-            <span>Practice</span>
-            <span aria-hidden="true">/</span>
-            <span>Progress</span>
+            <div className="hero-flow-caption" data-stage="build">
+              <strong>Build</strong> — Ship real projects to your portfolio with AI code review
+            </div>
+            <div className="hero-flow-caption" data-stage="grow">
+              <strong>Grow</strong> — Track your capability progression over time
+            </div>
           </div>
         </div>
       </section>
