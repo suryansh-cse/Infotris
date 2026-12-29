@@ -1,586 +1,573 @@
 /* ==========================================================================
-   ABOUT.CSS — Infotris About Page (7-Section Redesign)
-   Brand: Deep black/dark navy, white/silver typography, electric-blue accents
+   ABOUT.CSS — Infotris About Page (Rebuild from scratch)
+   Brand: Obsidian Spectrum dark, Origin light dual theme
    ========================================================================== */
 
-/* Page background for About page */
+/* Page background */
 body.page-about {
-  background-color: #0d0d0d;
-  color: #ffffff;
+  background-color: var(--paper);
+  color: var(--ink);
   overflow-x: hidden;
 }
 
-/* About page wrapper — centered container with proper vertical spacing */
+/* About page wrapper */
 .about-page-wrapper {
-  max-width: 1024px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 96px 24px 80px;
+  padding: 112px 24px 96px;
 }
 
-/* -------------------------------------------------------
-   SECTION 01: Hero - Beyond Learning
-   ------------------------------------------------------- */
-.about-hero.hero-dark {
-  position: relative;
-  overflow: hidden;
+/* ==========================================================================
+   SHARED SECTION STYLES
+   ========================================================================== */
+.about-section {
+  background-color: var(--paper);
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.about-hero__title {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-  margin-bottom: 2.5rem;
-  white-space: pre-line;
+.about-section.light-theme {
+  /* Origin (light) theme overrides — will be applied via data-theme attribute */
 }
 
-.about-hero__title .accent {
-  color: #3b82f6;
-}
-
-.about-hero__lead {
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
-  color: #a8a8a8;
-  line-height: 1.6;
-  max-width: 48rem;
-  margin: 0 auto 3.5rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-/* Knowledge network visual */
-.hero-dark__network {
-  position: relative;
-}
-
-.network-svg {
-  width: 100%;
-  height: auto;
-}
-
-.nodes circle {
-  fill: #111111;
-  cursor: default;
-}
-
-.pathways path {
-  stroke: rgba(59, 130, 246, 0.3);
-  stroke-width: 1.5;
-  fill: none;
-  transition: stroke 0.3s ease;
-}
-
-.pathways path:hover {
-  stroke: #3b82f6;
-  stroke-width: 2.5;
-}
-
-.center-nodes circle {
-  fill: #3b82f6;
-}
-
-.center-nodes text {
-  pointer-events: none;
-}
-
-.flow-path {
-  fill: none;
-  stroke: #3b82f6;
-  stroke-width: 2;
-  marker-end: url(#arrowhead);
-}
-
-/* Hero CTA buttons */
-.hero-ctas {
-  display: flex;
-  gap: 1.25rem;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-.hero-ctas .btn-primary {
-  color: var(--bg-light);
-  background-color: var(--bg-dark);
-}
-
-.hero-ctas .btn-secondary {
-  color: var(--text-primary);
-  background-color: transparent;
-  border-color: var(--color-border-subtle);
-}
-
-/* -------------------------------------------------------
-   SECTION 02: Why Infotris Exists
-   ------------------------------------------------------- */
-.about-why-dark {
-  background: #0d0d0d;
-  padding-top: 8rem;
-  padding-bottom: 6rem;
-}
-
-.about-why-dark .section-eyebrow {
-  color: var(--color-subtle);
+/* Section label: uppercase, violet/cyan accent */
+.about-section__label {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-size: 0.75rem;
   margin-bottom: 1.5rem;
+  display: inline-block;
 }
 
-.about-why-dark h2 {
+/* Section heading */
+.about-section h2 {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
+  letter-spacing: -0.02em;
+  color: var(--ink);
   margin-bottom: 2rem;
 }
 
-.about-why-dark h2 .accent {
-  color: #3b82f6;
+/* Body copy */
+.about-section p {
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 0 0 1.5rem;
 }
 
-.about-why-dark .why-dark__content {
-  font-size: 1.0625rem;
-  color: #a8a8a8;
-  line-height: 1.8;
-  max-width: 52rem;
-  margin: 0 auto;
-}
-
-.about-why-dark p {
-  margin-bottom: 1.5rem;
-}
-
-/* -------------------------------------------------------
-   SECTION 03: What We Believe
-   ------------------------------------------------------- */
-.about-believe-dark {
-  background: #0d0d0d;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-.about-believe-dark .section-eyebrow {
-  color: var(--color-subtle);
-  margin-bottom: 1.5rem;
-}
-
-.about-believe-dark h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin-bottom: 2rem;
-}
-
-.about-believe-dark .believe-dark__principles {
-  display: grid;
-  gap: 2rem;
-}
-
-.about-believe-dark .believe-dark__card {
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 2.5rem;
-  transition: border-color 0.3s ease;
-  min-height: 160px;
+/* ==========================================================================
+   SECTION 1: Hero / Introduction
+   ========================================================================== */
+.about-hero .about-hero__inner {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 2rem;
+  max-width: 720px;
 }
 
-.about-believe-dark .believe-dark__card:hover {
-  border-color: rgba(59, 130, 246, 0.3);
-}
-
-.about-believe-dark .believe-dark__card .principle-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
-}
-
-.about-believe-dark .believe-dark__card .principle-desc {
-  font-size: 0.9375rem;
-  color: #a8a8a8;
-  line-height: 1.6;
-  flex: 1;
-}
-
-/* -------------------------------------------------------
-   SECTION 04: What We're Building
-   ------------------------------------------------------- */
-.about-building-dark {
-  background: #0d0d0d;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-.about-building-dark .section-eyebrow {
-  color: var(--color-subtle);
+.about-hero__label {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-size: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
-.about-building-dark h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+.about-hero h1 {
+  font-size: clamp(2.5rem, 4vw, 3rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
 }
 
-.about-building-dark h2 .accent {
-  color: #3b82f6;
+.about-hero p:first-of-type {
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 0 0 1.5rem;
 }
 
-.about-building-dark .building-dark__ecosystem {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 3rem;
-}
-
-.about-building-dark .building-dark__ecosystem > div {
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 2rem;
-  transition: border-color 0.3s ease;
-}
-
-.about-building-dark .building-dark__ecosystem > div:hover {
-  border-color: rgba(59, 130, 246, 0.3);
-}
-
-.about-building-dark .building-dark__ecosystem .component-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
-}
-
-.about-building-dark .building-dark__ecosystem .component-desc {
-  font-size: 0.9375rem;
-  color: #a8a8a8;
+.about-hero blockquote {
+  font-size: 1.25rem;
+  color: var(--ink);
   line-height: 1.6;
+  max-width: 68ch;
+  margin: 2rem 0;
+  font-style: italic;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
 }
 
-.about-building-dark .building-dark__diagram {
-  margin-top: 3rem;
+.about-hero p:last-of-type {
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+/* Link the "Learn · Build · Grow" line */
+.about-hero .footnote {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 1.5rem;
   text-align: center;
 }
 
-.about-building-dark .building-dark__diagram p {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #a8a8a8;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+/* ==========================================================================
+   SECTION 2: Why Infotris Exists
+   ========================================================================== */
+.about-section#why .about-section__label { margin-bottom: 1.5rem; }
+.about-section#why h2 { margin-bottom: 2rem; }
+
+.about-section#why p:first-of-type {
   margin-bottom: 1.5rem;
 }
 
-.about-building-dark .ecosystem-diagram {
-  width: 100%;
-  max-width: 280px;
-  margin: 0 auto;
+/* List of walls */
+.about-section#why ul {
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
 }
 
-.about-building-dark .ecosystem-connections {
-  stroke: rgba(59, 130, 246, 0.4);
-  stroke-width: 1;
-  fill: none;
-}
-
-.about-building-dark .ecosystem-nodes circle {
-  fill: #111111;
-}
-
-.about-building-dark .ecosystem-labels text {
-  font-family: Inter, sans-serif;
-  font-size: 7px;
-  font-weight: 600;
-  fill: #3b82f6;
-  letter-spacing: 0.08em;
-}
-
-/* -------------------------------------------------------
-   SECTION 05: Our Relationship With AI
-   ------------------------------------------------------- */
-.about-ai-dark {
-  background: #0d0d0d;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-.about-ai-dark .section-eyebrow {
-  color: var(--color-subtle);
-  margin-bottom: 1.5rem;
-}
-
-.about-ai-dark h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin-bottom: 2rem;
-}
-
-.about-ai-dark h2 .accent {
-  color: #3b82f6;
-}
-
-.about-ai-dark .ai-dark__principles {
-  display: grid;
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
-.about-ai-dark .ai-dark__card {
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 2rem;
-}
-
-.about-ai-dark .ai-dark__card .principle-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
-}
-
-.about-ai-dark .ai-dark__card .principle-desc {
-  font-size: 0.9375rem;
-  color: #a8a8a8;
-  line-height: 1.6;
-}
-
-.about-ai-dark .ai-dark__card ul {
-  font-size: 0.9375rem;
-  color: #a8a8a8;
-  line-height: 1.8;
-}
-
-.about-ai-dark .ai-dark__card ul li {
+.about-section#why li {
   margin-bottom: 0.5rem;
 }
 
-.about-ai-dark .ai-dark__card .trust-desc {
-  font-size: 0.9375rem;
-  color: #a8a8a8;
-  line-height: 1.6;
-  margin-top: 1rem;
-}
+/* ==========================================================================
+   SECTION 3: Our Philosophy
+   ========================================================================== */
+.about-section#philosophy .about-section__label { margin-bottom: 1.5rem; }
+.about-section#philosophy h2 { margin-bottom: 2rem; }
+.about-section#philosophy p:first-of-type { margin-bottom: 1.5rem; }
 
-/* -------------------------------------------------------
-   SECTION 06: Who We're Building For
-   ------------------------------------------------------- */
-.about-who-dark {
-  background: #0d0d0d;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-.about-who-dark .section-eyebrow {
-  color: var(--color-subtle);
-  margin-bottom: 1.5rem;
-}
-
-.about-who-dark h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin-bottom: 2rem;
-}
-
-.about-who-dark h2 .accent {
-  color: #3b82f6;
-}
-
-.about-who-dark .who-dark__audience {
+/* 5 value cards in a row */
+.about-section#philosophy .value-grid {
   display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 1.5rem;
-  margin-top: 3rem;
+  margin: 2rem 0;
 }
 
-.about-who-dark .who-dark__card {
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.about-section#philosophy .value-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-section#philosophy .value-card .value-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.about-section#philosophy .value-card .value-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   SECTION 4: Our Ecosystem
+   ========================================================================== */
+.about-section#ecosystem .about-section__label { margin-bottom: 1.5rem; }
+.about-section#ecosystem h2 { margin-bottom: 2rem; }
+.about-section#ecosystem p:first-of-type { margin-bottom: 2rem; }
+
+/* Two-column grid for first two, then single column */
+.about-section#ecosystem .ecosystem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.about-section#ecosystem .ecosystem-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 2rem;
 }
 
-.about-who-dark .who-dark__card .audience-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 0.5rem;
-}
-
-.about-who-dark .who-dark__card .audience-desc {
-  font-size: 0.9375rem;
-  color: #a8a8a8;
-  line-height: 1.6;
-}
-
-.about-who-dark .who-dark__note {
-  margin-top: 3rem;
-  font-size: 0.9375rem;
-  color: #666666;
-  line-height: 1.8;
-  max-width: 48rem;
-}
-
-/* -------------------------------------------------------
-   SECTION 07: Our Vision
-   ------------------------------------------------------- */
-.about-vision-dark {
-  background: #0d0d0d;
-  padding-top: 6rem;
-  padding-bottom: 8rem;
-}
-
-.about-vision-dark .section-eyebrow {
-  color: var(--color-subtle);
-  margin-bottom: 1.5rem;
-}
-
-.about-vision-dark h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin-bottom: 2rem;
-}
-
-.about-vision-dark h2 .accent {
-  color: #3b82f6;
-}
-
-.about-vision-dark .vision-dark__content {
-  font-size: 1.0625rem;
-  color: #a8a8a8;
-  line-height: 1.8;
-  max-width: 52rem;
-  margin: 0;
-}
-
-.about-vision-dark .vision-dark__content p {
-  margin-bottom: 1.5rem;
-}
-
-.about-vision-dark .vision-dark__cta {
-  margin-top: 4rem;
-  padding-top: 3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-.about-vision-dark .vision-dark__cta p {
+.about-section#ecosystem .ecosystem-card .card-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   margin-bottom: 1rem;
 }
 
-.about-vision-dark .hero-ctas {
-  justify-content: center;
-  gap: 1rem;
+.about-section#ecosystem .ecosystem-card .card-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Special card with left accent border */
+.about-section#ecosystem .ecosystem-card.accent-card {
+  border-left: 4px solid var(--accent);
+}
+
+/* Three-column for Learn, Think, Build + Work with AI + Grow */
+.about-section#ecosystem .ecosystem-threecol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 0 0 2rem;
+}
+
+.about-section#ecosystem .ecosystem-threecol .ecosystem-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+/* ==========================================================================
+   SECTION 5: TrisGraph
+   ========================================================================== */
+.about-section#trisgraph .about-section__label { margin-bottom: 1.5rem; }
+.about-section#trisgraph h2 { margin-bottom: 2rem; }
+.about-section#trisgraph p:first-of-type { margin-bottom: 2rem; }
+
+.about-section#trisgraph .trisgraph-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2rem;
+  border-left: 4px solid var(--accent);
+  margin-top: 2rem;
+}
+
+.about-section#trisgraph .trisgraph-card .trisgraph-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.about-section#trisgraph .trisgraph-card .trisgraph-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SECTION 6: Relationship With AI
+   ========================================================================== */
+.about-section#ai .about-section__label { margin-bottom: 1.5rem; }
+.about-section#ai h2 { margin-bottom: 2rem; }
+.about-section#ai p:first-of-type { margin-bottom: 2rem; }
+
+.about-section#ai blockquote {
+  font-size: 1.25rem;
+  color: var(--ink);
+  line-height: 1.6;
+  max-width: 68ch;
+  margin: 2rem 0;
+  font-style: italic;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+}
+
+.about-section#ai p:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.about-section#ai ul {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.about-section#ai li {
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   SECTION 7: Who We Build For
+   ========================================================================== */
+.about-section#who .about-section__label { margin-bottom: 1.5rem; }
+.about-section#who h2 { margin-bottom: 2rem; }
+.about-section#who p:first-of-type { margin-bottom: 2rem; }
+
+.about-section#who ul {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.about-section#who li {
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   SECTION 8: The Person Behind Infotris
+   ========================================================================== */
+.about-section#person .about-section__label { margin-bottom: 1.5rem; }
+.about-section#person h2 { margin-bottom: 2rem; }
+.about-section#person p:first-of-type { margin-bottom: 2rem; }
+
+.about-section#person .social-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
   flex-wrap: wrap;
 }
 
-/* -------------------------------------------------------
+.about-section#person .social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 200ms ease;
+  target: _blank;
+  rel: "noopener noreferrer";
+}
+
+.about-section#person .social-link:hover {
+  background: var(--surface-raised);
+}
+
+.about-section#person .social-link svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 9: Our Vision
+   ========================================================================== */
+.about-section#vision .about-section__label { margin-bottom: 1.5rem; }
+.about-section#vision h2 { margin-bottom: 2rem; }
+.about-section#vision p:first-of-type { margin-bottom: 2rem; }
+
+.about-section#vision blockquote {
+  font-size: 1.25rem;
+  color: var(--ink);
+  line-height: 1.6;
+  max-width: 68ch;
+  margin: 2rem 0;
+  font-style: italic;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer-section {
+  background-color: var(--paper);
+  margin-top: auto;
+}
+
+.footer-links {
+  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 3rem 0;
+  color: var(--muted);
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 180px;
+}
+
+.footer-column.footer-brand {
+  flex: 0 0 200px;
+  margin-bottom: 2rem;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.footer-logo img {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.footer-tagline {
+  font-size: 1rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-mission {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ==========================================================================
    RESPONSIVE DESIGN
-   ------------------------------------------------------- */
+   ========================================================================== */
 @media (max-width: 992px) {
-  .about-hero.hero-dark {
-    padding-top: 6rem;
+  .about-section__label { margin-bottom: 1rem; }
+  .about-section h2 { margin-bottom: 1.5rem; }
+  .about-section p { font-size: 1rem; margin-bottom: 1rem; }
+  
+  .about-hero__inner { gap: 1.5rem; }
+  
+  .about-section#philosophy .value-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
   
-  .about-hero__title {
-    font-size: 2.5rem;
-  }
-  
-  .about-why-dark, .about-believe-dark, .about-building-dark, .about-ai-dark, .about-who-dark, .about-vision-dark {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
-  }
-  
-  .about-why-dark .why-dark__content,
-  .about-building-dark .building-dark__ecosystem,
-  .about-ai-dark .ai-dark__principles,
-  .about-who-dark .who-dark__audience,
-  .about-vision-dark .vision-dark__content {
-    max-width: 100%;
-  }
-  
-  .about-believe-dark .believe-dark__principles {
+  .about-section#ecosystem .ecosystem-grid {
     grid-template-columns: 1fr;
   }
   
-  .about-building-dark .building-dark__ecosystem {
-    grid-template-columns: 1fr 1fr;
-  }
-  
-  .about-ai-dark .ai-dark__principles {
+  .about-section#ecosystem .ecosystem-threecol {
     grid-template-columns: 1fr;
   }
   
-  .about-who-dark .who-dark__audience {
-    grid-template-columns: 1fr;
+  .about-section#ecosystem .ecosystem-card.accent-card {
+    border-left: 4px solid var(--accent);
   }
   
-  .hero-ctas {
-    flex-direction: column;
-    width: 100%;
-    max-width: 20rem;
-    margin: 0 auto;
+  .footer-inner {
+    gap: 2rem;
+    padding: 2rem 0;
   }
   
-  .hero-ctas .btn-primary, .hero-ctas .btn-secondary {
-    width: 100%;
+  .footer-column {
+    flex: 1;
+    min-width: 150px;
+  }
+  
+  .footer-column.footer-brand {
+    flex: 0 0 160px;
   }
 }
 
 @media (max-width: 768px) {
-  .about-hero__title {
-    font-size: 2.2rem;
+  .about-hero__inner { gap: 1rem; }
+  
+  .about-section#philosophy .value-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   
-  .section-eyebrow {
-    font-size: 0.625rem;
-  }
-  
-  h2 {
-    font-size: 1.8rem;
-  }
-  
-  .about-why-dark, .about-believe-dark, .about-building-dark, .about-ai-dark, .about-who-dark, .about-vision-dark {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-  
-  .about-building-dark .building-dark__ecosystem {
+  .about-section#ecosystem .ecosystem-threecol {
     grid-template-columns: 1fr;
   }
   
-  .about-vision-dark .vision-dark__cta .hero-ctas {
-    max-width: 24rem;
-    margin: 0 auto;
+  .about-section#who ul,
+  .about-section#ai ul {
+    font-size: 0.875rem;
+  }
+  
+  .about-section#person .social-link {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+  
+  .footer-inner {
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+  }
+  
+  .footer-column.footer-brand {
+    flex: 0 0 140px;
+  }
+  
+  .footer-bottom p {
+    font-size: 0.75rem;
   }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .network-svg .pathways path {
-    transition: none;
-  }
-  .about-hero.hero-dark .hero-ctas {
-    transition: none;
-  }
-  .about-believe-dark .believe-dark__card {
-    transition: none;
-  }
-  .about-building-dark .building-dark__ecosystem > div {
-    transition: none;
-  }
+/* ==========================================================================
+   LIGHT THEME (Origin) OVERRIDES
+   Override via [data-theme="light"] or body.light-theme when light mode is active
+   ========================================================================== */
+[data-theme="light"] body.page-about,
+body.light-theme {
+  --ink: #0a0a0a;
+  --muted: #666672;
+  --paper: #ffffff;
+  --surface: #f7f7f8;
+  --surface-raised: #f0f0f2;
+  --accent: #6a52e0;
+  --cyan: #0d9488;
+  --line: #e4e4e8;
+  --line-strong: #d0d0d6;
+}
+
+/* Light theme section borders subtle */
+[data-theme="light"] .about-section,
+body.light-theme .about-section {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Light theme footer */
+[data-theme="light"] .footer-section,
+body.light-theme .footer-section {
+  background-color: #ffffff;
+}
+
+/* Light theme footer links */
+[data-theme="light"] .footer-column a,
+body.light-theme .footer-column a {
+  color: var(--muted);
 }

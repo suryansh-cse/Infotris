@@ -15,6 +15,7 @@
     <link rel="icon" type="image/png" href="assets/logo.png">
     <script type="importmap">{ "imports": { "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.4.1/+esm" } }</script>
 </head>
+
 <body class="page-about">
 
     <!-- Header navigation -->
@@ -38,349 +39,238 @@
     </header>
 
     <main>
+
         <!-- About page wrapper -->
-        <div class="about-page-wrapper" style="max-width: 1024px; margin: 0 auto; padding: 96px 24px 80px;">
+        <div class="about-page-wrapper" style="max-width: 1000px; margin: 0 auto; padding: 112px 24px 96px;">
 
-        <!-- SECTION 01: Hero - Beyond Learning -->
-        <section class="about-hero hero-dark scroll-reveal" aria-labelledby="hero-heading" style="background: linear-gradient(180deg, var(--bg-dark) 0%, #0d0d0d 100%);">
-            <div class="container--medium">
-                <div class="flex-col flex-col--reverse lg:flex-col" style="min-height: 60vh; align-items: center; justify-content: center;">
-                    <div class="text-center lg:text-left width-full lg:w-64">
-                        <p class="text-eyebrow lg:text-left" style="color: var(--color-subtle); margin-bottom: var(--space-sm);">Learn &#8226; Build &#8226; Grow</p>
-                        <h1 id="hero-heading" class="hero-dark__title about-hero__title" style="font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; color: #ffffff; margin-bottom: 2.5rem; white-space: pre-line;">
-                            Beyond learning.
-                            <span class="hero-dark__accent" style="color: #3b82f6;">Towards capability.</span>
-                        </h1>
-                        <p class="about-hero__lead text-lead" style="font-size: clamp(1.125rem, 2vw, 1.375rem); color: #a8a8a8; line-height: 1.6; max-width: 48rem; margin: 0 auto 3.5rem; font-weight: 400; letter-spacing: -0.01em;">
-                            An ecosystem designed to help people turn knowledge into understanding, ideas into creations, and learning into meaningful progress.
-                        </p>
-                    </div>
-
-                    <!-- Knowledge network visual -->
-                    <div class="hero-dark__network" style="width: 100%; max-width: 56rem; aspect-ratio: 16/9; margin: 0 auto; position: relative; overflow: hidden;">
-                        <svg class="network-svg" viewBox="0 0 400 400" aria-hidden="true">
-                            <!-- Background nodes -->
-                            <g class="nodes" style="opacity: 0.4;">
-                                <circle cx="80" cy="120" r="8" fill="#111111" style="animation: gentle-float 6s ease-in-out infinite;" style="animation-delay: 0s;"></circle>
-                                <circle cx="320" cy="280" r="8" fill="#111111" style="animation: gentle-float 6s ease-in-out infinite;" style="animation-delay: 1s;"></circle>
-                                <circle cx="200" cy="80" r="8" fill="#111111" style="animation: gentle-float 6s ease-in-out infinite;" style="animation-delay: 2s;"></circle>
-                                <circle cx="360" cy="160" r="8" fill="#111111" style="animation: gentle-float 6s ease-in-out infinite;" style="animation-delay: 3s;"></circle>
-                                <circle cx="40" cy="320" r="8" fill="#111111" style="animation: gentle-float 6s ease-in-out infinite;" style="animation-delay: 4s;"></circle>
-                                <circle cx="360" cy="320" r="8" fill="#111111" style="animation: gentle-float 6s ease-in-out infinite;" style="animation-delay: 5s;"></circle>
-                            </g>
-
-                            <!-- Connecting pathways -->
-                            <g class="pathways" style="stroke: rgba(59, 130, 246, 0.3); stroke-width: 1.5;">
-                                <path d="M80 120 C150 80, 250 80, 320 120" fill="none"/>
-                                <path d="M320 120 C250 160, 150 160, 80 200" fill="none"/>
-                                <path d="M80 200 C150 280, 250 280, 320 240" fill="none"/>
-                                <path d="M320 240 C250 320, 150 320, 80 360" fill="none"/>
-                                <path d="M80 120 C40 200, 40 320, 80 360" fill="none"/>
-                            </g>
-
-                            <!-- Center nodes -->
-                            <g class="center-nodes">
-                                <circle cx="200" cy="200" r="16" fill="#3b82f6"/>
-                                <text x="200" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ffffff" letter-spacing="0.1em">KNOWLEDGE</text>
-                            </g>
-
-                            <!-- Arrows / flow indicators -->
-                            <defs>
-                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto" fill="#3b82f6">
-                                    <path d="M0,0 L0,7 L9,3.5 Z"/>
-                                </marker>
-                            </defs>
-                            <path class="flow-path" d="M80 120 C150 80, 250 80, 320 120" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
-                            <path class="flow-path" d="M320 120 C250 160, 150 160, 80 200" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
-                        </svg>
-                    </div>
-
-                    <div class="hero-ctas" style="display: flex; gap: 1.25rem; justify-content: center; align-items: center; flex-wrap: margin-top: 2rem;">
-                        <a href="courses" class="btn-primary" style="color: var(--bg-light); background-color: var(--bg-dark);">Explore Trails</a>
-                        <a href="#why" class="btn-secondary" style="color: var(--text-primary); background-color: transparent; border-color: var(--color-border-subtle);">Understand More</a>
-                    </div>
-                </div>
+        <!-- SECTION 01: Hero / Introduction -->
+        <section class="about-hero about-hero--light scroll-reveal" aria-labelledby="section1-title" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem;">
+            <div class="about-hero__inner">
+                <div class="about-hero__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">About Infotris</div>
+                <h1 id="section1-title" style="font-size: clamp(2.5rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.5rem;">More Than Learning. Becoming Capable.</h1>
+                <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 auto 2rem;">
+                    The future belongs to people who can turn knowledge into action.
+                </p>
+                <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                    We live in a world where information is everywhere and AI can generate answers, write code, explain concepts, and help solve complex problems.
+                </p>
+                <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                    Having access to answers doesn't automatically mean you know how to use them.
+                </p>
+                <blockquote style="font-size: 1.25rem; color: var(--ink); line-height: 1.6; max-width: 68ch; margin: 2rem 0; font-style: italic; border-left: 4px solid var(--accent); padding-left: 1rem;">
+                    <p>Build with AI to learn. Work with AI.</p>
+                </blockquote>
+                <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                    Infotris is an ecosystem built to help people learn, develop practical skills, collaborate with AI, and become capable of building independently.
+                </p>
+                <p style="font-size: 1rem; color: var(--muted); line-height: 1.6; margin-top: 1.5rem;">
+                    Learn · Build · Grow
+                </p>
             </div>
         </section>
 
         <!-- SECTION 02: Why Infotris Exists -->
-        <section id="why" class="about-why-dark scroll-reveal" style="background: #0d0d0d; padding-top: 8rem; padding-bottom: 6rem;">
-            <div class="container--medium">
-                <div class="flex-col" style="max-width: 64rem; margin: 0 auto;">
-                    <div class="width-full" style="margin-bottom: 4rem;">
-                        <p class="section-eyebrow" style="color: var(--color-subtle); margin-bottom: 1.5rem;">Information is everywhere. Understanding is different.</p>
-                        <h2 class="about-why-dark__title" style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2rem;">
-                            Information is everywhere.
-                            <span style="color: #3b82f6;">Understanding is different.</span>
-                        </h2>
-                    </div>
+        <section id="why" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">Why Infotris Exists</h1>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">The problem isn't access to information. It's what happens after.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 1.5rem;">
+                Anyone can find thousands of tutorials, courses, docs, and AI tools.
+            </p>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                Yet most learners still hit the same walls:
+                <br/>• What should I learn next?
+                <br/>• How do I go from understanding a concept to actually using it?
+                <br/>• How do I solve problems instead of just copying tutorials?
+                <br/>• How do I know if I genuinely understand something?
+                <br/>• How do I use AI without becoming dependent on it?
+            </p>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                AI made getting answers effortless. Becoming capable still takes judgement, practice, and real work.
+            </p>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                Learning shouldn't stop when an explanation makes sense — it should continue until you can apply it on your own.
+            </p>
+        </section>
 
-                    <div class="why-dark__content" style="font-size: 1.0625rem; color: #a8a8a8; line-height: 1.8; max-width: 52rem; margin: 0 auto;">
-                        <p style="margin-bottom: 1.5rem;">
-                            People have access to enormous amounts of information, tutorials, AI tools, and learning resources. Yet consuming information does not automatically develop understanding or practical ability. The challenge is connecting what people learn with what they can actually do.
-                        </p>
-                        <p style="margin-bottom: 1.5rem;">
-                            Infotris exists as an attempt to bridge this gap — not by adding more information, but by organizing it into a continuous journey of understanding, practice, and building. We believe that the true measure of learning is what you can do with what you know.
-                        </p>
-                        <p style="margin-bottom: 0;">
-                            We do not attack existing educational institutions or other platforms. Instead, we offer a different approach: one that prioritizes capability over content, understanding over information, and building over browsing.
-                        </p>
-                    </div>
+        <!-- SECTION 03: Our Philosophy -->
+        <section id="philosophy" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">Our Philosophy</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">From information to capability.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 1.5rem;">
+                Meaningful growth happens through a continuous loop:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin: 2rem 0;">
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;">Learn</div>
+                    <div style="font-size: 0.875rem; color: var(--muted); line-height: 1.4;">Gives you the foundation.</div>
                 </div>
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;">Understand</div>
+                    <div style="font-size: 0.875rem; color: var(--muted); line-height: 1.4;">Helps you make sense of how and why it works.</div>
+                </div>
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;">Practise</div>
+                    <div style="font-size: 0.875rem; color: var(--muted); line-height: 1.4;">Turns knowledge into repeatable skill.</div>
+                </div>
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;">Build</div>
+                    <div style="font-size: 0.875rem; color: var(--muted); line-height: 1.4;">Turns your skill into something real you can show and use.</div>
+                </div>
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;">Improve</div>
+                    <div style="font-size: 0.875rem; color: var(--muted); line-height: 1.4;">Sharpens your judgement through feedback and iteration.</div>
+                </div>
+            </div>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                Don't measure growth by how much content you've consumed. Measure it by what you can understand, solve, create, and ship.
+            </p>
+        </section>
+
+        <!-- SECTION 04: Our Ecosystem -->
+        <section id="ecosystem" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">Our Ecosystem</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">Everything connects to real growth.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 2rem;">
+                Instead of splitting learning, AI assistance, practice, and projects into separate apps, Infotris brings them into one connected ecosystem built around five directions:
+            </p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 2rem;">
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2rem;">
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Learn</div>
+                    <p style="font-size: 1rem; color: var(--muted); line-height: 1.6;">Understand concepts through clear explanations, guided paths, and interactive practice.</p>
+                </div>
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2rem;">
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Think</div>
+                    <p style="font-size: 1rem; color: var(--muted); line-height: 1.6;">Build reasoning, problem-solving instincts, and confidence with unfamiliar challenges.</p>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2rem;">
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Build</div>
+                    <p style="font-size: 1rem; color: var(--muted); line-height: 1.6;">Apply what you know through coding, experiments, and real-world projects.</p>
+                </div>
+                <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2rem; border-left: 4px solid var(--accent);">
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Work with AI</div>
+                    <p style="font-size: 1rem; color: var(--muted); line-height: 1.6;">Collaborate with AI intentionally — give clear context, question outputs, and build with precision.</p>
+                </div>
+            </div>
+            <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2rem;">
+                <div style="font-size: 1rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Grow</div>
+                <p style="font-size: 1rem; color: var(--muted); line-height: 1.6;">Track your progress, spot gaps, and see how individual skills compound into real capability.</p>
             </div>
         </section>
 
-        <!-- SECTION 03: What We Believe -->
-        <section id="believe" class="about-believe-dark scroll-reveal" style="background: #0d0d0d; padding-top: 6rem; padding-bottom: 6rem;">
-            <div class="container--medium">
-                <div class="flex-col" style="max-width: 64rem; margin: 0 auto;">
-                    <div class="width-full" style="margin-bottom: 4rem;">
-                        <p class="section-eyebrow" style="color: var(--color-subtle); margin-bottom: 1.5rem;">Learning should change what you can do.</p>
-                        <h2 class="about-believe-dark__title" style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2rem;">
-                            Learning should change what you can do.
-                        </h2>
-                    </div>
-
-                    <div class="believe-dark__principles" style="display: grid; gap: 2rem; margin-top: 3rem;">
-                        <!-- Principle 1 -->
-                        <div class="believe-dark__card" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2.5rem; transition: border-color 0.3s ease; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
-                            <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem;">Understand, don't just memorise</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6; flex: 1;">True learning begins when you can explain a concept in your own words, not just repeat it. We design for deep understanding that endures, not short-term recall that fades.</p>
-                        </div>
-
-                        <!-- Principle 2 -->
-                        <div class="believe-dark__card" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2.5rem; transition: border-color 0.3s ease; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
-                            <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem;">Think, don't just copy</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6; flex: 1;">Solving a problem by following steps is not the same as understanding how to solve it. We encourage independent thinking, hypothesis formation, and the satisfaction of working through complexity.</p>
-                        </div>
-
-                        <!-- Principle 3 -->
-                        <div class="believe-dark__card" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2.5rem; transition: border-color 0.3s ease; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
-                            <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem;">Practise, don't just consume</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6; flex: 1;">Reading and watching are passive. Real capability comes from doing. We embed practice directly into the learning journey so you build skill through repetition and application.</p>
-                        </div>
-
-                        <!-- Principle 4 -->
-                        <div class="believe-dark__card" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2.5rem; transition: border-color 0.3s ease; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
-                            <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem;">Build, don't just imagine</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6; flex: 1;">An idea without execution is a thought, not a capability. Every learning path culminates in a concrete project you can show, use, and extend.</p>
-                        </div>
-
-                        <!-- Principle 5 -->
-                        <div class="believe-dark__card" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2.5rem; transition: border-color 0.3s ease; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;">
-                            <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem;">Grow, don't just collect achievements</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6; flex: 1;">Learning is a lifelong journey, not a trophy case. We track what you can do, not just what you've finished, so your progress reflects your growing capability over time.</p>
-                        </div>
-                    </div>
-                </div>
+        <!-- SECTION 05: TrisGraph -->
+        <section id="trisgraph" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">TrisGraph</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">A Map of Your Capabilities</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 2rem;">
+                TrisGraph visualizes a learner's evolving skills and development.
+                Instead of only counting marks, streaks, or completed courses, it shows what you are learning, practising, and demonstrating through real work — making progress visible, meaningful, and evidence-based.
+            </p>
+            <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2rem; border-left: 4px solid var(--accent); margin-top: 2rem;">
+                <div style="font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem;">TrisGraph — A Map of Your Capabilities</div>
+                <p style="font-size: 1rem; color: var(--muted); line-height: 1.6;">
+                    TrisGraph visualizes a learner's evolving skills and development.
+                    Instead of only counting marks, streaks, or completed courses, it shows what you are learning, practising, and demonstrating through real work — making progress visible, meaningful, and evidence-based.
+                </p>
             </div>
         </section>
 
-        <!-- SECTION 04: What We're Building -->
-        <section id="building" class="about-building-dark scroll-reveal" style="background: #0d0d0d; padding-top: 6rem; padding-bottom: 6rem;">
-            <div class="container--medium">
-                <div class="flex-col" style="max-width: 64rem; margin: 0 auto;">
-                    <div class="width-full" style="margin-bottom: 4rem;">
-                        <p class="section-eyebrow" style="color: var(--color-subtle); margin-bottom: 1.5rem;">One ecosystem. A continuous journey.</p>
-                        <h2 class="about-building-dark__title" style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2rem;">
-                            One ecosystem.
-                            <span style="color: #3b82f6;">A continuous journey.</span>
-                        </h2>
-                    </div>
+        <!-- SECTION 06: Relationship With AI -->
+        <section id="ai" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">Our Relationship With AI</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">Don't compete with AI. Learn to work with it.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 2rem;">
+                AI is reshaping how people learn, build software, research, and solve problems.
+                Knowing how to open an AI chat is not the same as knowing how to work with AI.
+            </p>
+            <blockquote style="font-size: 1.25rem; color: var(--ink); line-height: 1.6; max-width: 68ch; margin: 2rem 0; font-style: italic; border-left: 4px solid var(--accent); padding-left: 1rem;">
+                <p>Build with AI to learn. Work with AI.</p>
+                <p>Our goal isn't to make you dependent on AI — it's to make you more capable because you know how to use it.</p>
+            </blockquote>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                Capable people in an AI-powered world need to understand problems, communicate clearly, evaluate AI output, catch mistakes, verify results, and own the final outcome. We help learners practise how to:
+            </p>
+            <ul style="font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                <li>Break complex problems into smaller, solvable tasks.</li>
+                <li>Give AI clear context and precise instructions.</li>
+                <li>Use AI to explore unfamiliar concepts and codebases.</li>
+                <li>Spot inaccurate or unreliable AI-generated answers.</li>
+                <li>Debug, test, and refine AI-assisted solutions.</li>
+                <li>Question suggestions instead of accepting them blindly.</li>
+                <li>Make independent decisions and explain the reasoning behind them.</li>
+            </ul>
+        </section>
 
-                    <div class="building-dark__ecosystem" style="display: grid; gap: 2.5rem; margin-top: 3rem;">
-                        <!-- Left column: component cards -->
-                        <div style="flex: 1;">
-                            <div style="font-size: 0.875rem; font-weight: 600; color: #a8a8a8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem;">Infotris Components</div>
+        <!-- SECTION 07: Who We Build For -->
+        <section id="who" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">Who We Build For</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">For everyone who wants to become more capable.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 2rem;">
+                Infotris isn't tied to one degree, campus, profession, or starting level. It's built for:
+            </p>
+            <ul style="font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                <li>Students who want to go beyond passive academic learning.</li>
+                <li>Beginners looking for clear direction and practical momentum.</li>
+                <li>Developers sharpening their engineering judgement.</li>
+                <li>Researchers exploring ideas and moving faster.</li>
+                <li>Creators and builders turning concepts into real projects.</li>
+                <li>Professionals adapting to an AI-powered world.</li>
+            </ul>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                You don't need to know everything before starting — just the curiosity to learn, the discipline to practise, and the drive to grow.
+            </p>
+        </section>
 
-                            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem;">
-                                <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">Learning Paths</div>
-                                <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Structured journeys from beginner to advanced, guiding you from first concepts to expert-level competence with curated resources and clear milestones.</p>
-                            </div>
-
-                            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem;">
-                                <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">AI Learning Companion</div>
-                                <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Explanations, hints, debugging feedback, and reflection support — an AI partner that helps you understand, not just gives answers.</p>
-                            </div>
-
-                            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem;">
-                                <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">Practice &amp; Assessment</div>
-                                <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Challenges that develop understanding and problem-solving, with immediate feedback and hints that guide you toward the right thinking.</p>
-                            </div>
-
-                            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem;">
-                                <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">Project Building</div>
-                                <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Connecting learning with real-world projects and practical work. Every path includes projects you can ship to your portfolio.</p>
-                            </div>
-                        </div>
-
-                        <!-- Right column: TrisGraph + Growth Profile -->
-                        <div style="flex: 1; min-width: 0;">
-                            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                                <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">TrisGraph</div>
-                                <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">A visual representation of skills, progress, and demonstrated capabilities. See your learning network come alive and track your growth across domains.</p>
-                            </div>
-
-                            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                                <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">Personal Growth Profile</div>
-                                <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">A learner-owned record of projects, skills, and progress. Everything you build stays with you, reflecting your evolving capability.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Ecosystem diagram callout -->
-                    <div class="building-dark__diagram" style="margin-top: 3rem; text-align: center;">
-                        <p style="font-size: 0.875rem; font-weight: 600; color: #a8a8a8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem;">Our interconnected ecosystem</p>
-                        <svg class="ecosystem-diagram" viewBox="0 0 200 200" aria-hidden="true" style="width: 100%; max-width: 280px; margin: 0 auto;">
-                            <g class="ecosystem-connections" style="stroke: rgba(59, 130, 246, 0.4); stroke-width: 1; fill: none;">
-                                <path d="M60 40 Q100 20, 140 40" fill="none"/>
-                                <path d="M140 40 Q180 80, 140 120" fill="none"/>
-                                <path d="M60 40 Q40 80, 60 120" fill="none"/>
-                                <path d="M60 120 Q100 140, 140 120" fill="none"/>
-                                <path d="M60 120 Q80 160, 60 160" fill="none"/>
-                            </g>
-                            <g class="ecosystem-nodes" style="fill: #111111;">
-                                <circle cx="60" cy="40" r="8"/>
-                                <circle cx="140" cy="40" r="8"/>
-                                <circle cx="180" cy="80" r="8"/>
-                                <circle cx="140" cy="120" r="8"/>
-                                <circle cx="60" cy="120" r="8"/>
-                            </g>
-                            <g class="ecosystem-labels" style="font-family: Inter, sans-serif; font-size: 7px; font-weight: 600; fill: #3b82f6; letter-spacing: 0.08em;">
-                                <text x="60" y="32" text-anchor="middle">Learning</text>
-                                <text x="140" y="32" text-anchor="middle">Paths</text>
-                                <text x="180" y="72" text-anchor="middle">TrisGraph</text>
-                                <text x="140" y="112" text-anchor="middle">AI</text>
-                                <text x="60" y="112" text-anchor="middle">Profile</text>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
+        <!-- SECTION 08: The Person Behind Infotris -->
+        <section id="person" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">The Person Behind Infotris</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">Built from a belief in what learning can become.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 2rem;">
+                Infotris was founded by Suryansh, a technology enthusiast and aspiring engineer focused on artificial intelligence, software development, research, and the future of human learning.
+            </p>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                The idea started with a simple observation: information has never been easier to reach, yet finding direction, building deep understanding, and turning knowledge into real ability is still hard.
+                He envisioned an ecosystem where learning doesn't end at explanations, AI never replaces independent thinking, and progress is measured by what you can actually build.
+                Infotris is an ongoing effort to turn that vision into reality — one experiment and one improvement at a time.
+            </p>
+            <div style="display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;">
+                <a href="https://github.com/suryansh-cse/" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 200ms ease;" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793.062.793.062s-.2-.789-.599-.96l9.193-9.193a5 5 0 0 1 1.414-1.414l12.79 12.79c.39.39.39 1.023 0 1.414l-12.79 12.79a5 5 0 0 1-1.414-1.414l-9.193-9.193c-.39-.39-.599-.96-.599-1.414z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/suryansh-cse10/" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 200ms ease;" target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.447 20.452h-3.554v-5.408c0-1.328-.027-3.037 1.248-3.037 1.26 0 1.472 1.726 1.248 3.037h3.554v5.408c0 1.328-.027 3.037-1.248 3.037-1.26 0-1.472-1.726-1.248-3.037zM4.879 4.302l.193-.193c-.569-.013-1.072.266-1.415.844-1.012 1.307-.857 3.527.467 4.65 1.324 1.123 2.43 2.237 2.904 3.334-.063.106-.125.218-.189.331l-7.227 7.227-7.226-7.227c-.566-.566-.853-1.302-.853-2.094 0-1.106.575-2.023 1.518-2.598.943-.575 2.252-.462 3.572.132.963.598 1.842 1.477 2.38 2.222-.06 1.297-.28 2.612-.726 3.686l7.035 7.035a5.002 5.002 0 0 0 1.123-.087 5.002 5.002 0 0 0-.087-1.123l-7.034-7.034c-.445-.444-1.063-.698-1.893-.698-.198 0-.392.02-.582.03a4.506 4.506 0 0 1-1.96-.087zM12 4.177c2.492 0 4.428 1.65 4.63 3.805.113.816.077 1.696-.056 2.373-1.09 1.042-2.502 1.566-3.86 1.566-1.195 0-2.298-.5-3.188-.887a4.513 4.513 0 0 0-3.817 1.188l-.322.332a4.506 4.506 0 0 1-1.958-.087 5.005 5.005 0 0 0-1.123.087l-7.034 7.035c-.444.445-.66 1.066-.726 3.686.056 1.104.27 2.177.726 3.686l7.034 7.035a4.512 4.512 0 0 1-1.123.087 5.005 5.005 0 0 0-.087 1.123l-7.034-7.035c-.565-.566-.853-1.302-.853-2.094 0-1.106.575-2.023 1.518-2.598.943-.575 2.252-.462 3.572.132.963.598 1.842 1.477 2.38 2.222-.06 1.297-.28 2.612-.726 3.686l7.035 7.035c.444.445.66 1.066.726 3.686.056 1.104.27 2.177.726 3.686l-7.034 7.035a4.506 4.506 0 0 1-1.96-.087z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/suryansh1_0/" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 200ms ease;" target="_blank" rel="noopener noreferrer">
+                    Instagram
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2.163c3.187 0 3.588.02 4.028.062 1.063.162 1.757.635 2.23 1.392 1.406 1.936 1.75 4.707 1.963 5.894.512 1.903.998 3.392 1.219 4.467.544 2.381.618 3.512.452 4.894-.335 2.695-1.964 3.997-3.897 3.997-1.846 0-3.792-1.297-3.897-3.997.053-2.357.18-3.63.617-4.173.905-.972 2.367-1.632 3.958-1.773 2.405-.252 5.394-.06 6.787.18 1.342.07 2.51.244 3.432.356 1.504.283 2.724.688 3.552 1.295 1.418 1.076 2.732 2.497 3.552 4.063-1.435 2.718-3.615 4.787-6.305 4.804-1.13.023-2.223.033-3.274.033-1.472 0-2.782-.06-4.028-.067-1.26-.007-2.308-.013-3.328-.053.095-.148.159.21.23.23.136.11.332.17.418.17s.272 0 .418-.17c.111-.07.173-.148.23-.23l7.226-7.226c.566-.566.853-1.302.853-2.094 0-1.106-.575-2.023-1.518-2.598a4.506 4.506 0 0 1-1.96-.087l-7.226 7.226c-.108.108-.173.232-.173.418 0 .316.133.61.326.912.326.698 0 1.226-.5 1.518-1.33.292-.83.438-1.633.438-1.846 0-.198-.003-.392-.01-.582a4.503 4.503 0 0 1-1.458-.087zM12 4.177c.764 0 1.393.232 1.89.693.531.49.8 1.19.873 1.994.056.638.033 1.363.033 2.018 0 1.235-.61 2.3-1.623 2.865-1.016.55-2.193.883-3.508.883-1.33 0-2.538-.33-3.612-.98-.98-.65-1.997-1.168-2.755-1.463-.774-.298-1.53-.48-2.218-.48-1.105 0-2.144.168-3.07.504a4.493 4.493 0 0 1-3.428-1.058l-.33-.33c-.146-.146-.33-.19-.53-.19-1.473 0-2.588.89-2.858 2.23.032 1.37.033 2.73.033 4.135 0 1.412-.06 2.627-.1 3.868-.08 1.232-.047 2.375-.072 3.583-.057 1.062-.028 2.06-.06 3.113 0 1.235.06 2.34.1 3.41.1 1.152.02 2.203.033 3.24.065 1.058.033 2.08.06 3.063.095 1.01.06 2.108.1 3.077.15 1.02.09 1.892.245 2.68.37.952.156 1.79.302 2.47.436.585.102 1.062.134 1.485.134 1.016 0 1.89-.16 2.608-.48l7.234-7.234a4.503 4.503 0 0 1 .097-1.458c0-.316-.033-.61-.033-.952 0-1.106-.575-2.023-1.518-2.598a4.506 4.506 0 0 1-1.96-.087l-7.227 7.227zm11.26 13.043-2.23 2.224a5.004 5.004 0 0 1-1.408-.561l-1.678-4.195a4.505 4.505 0 0 0-1.008-1.158 4.505 4.505 0 0 0-1.007 1.158l-1.678 4.195a5.004 5.004 0 0 1-1.408.561l2.23 2.226c.389.389.536.893.309 1.335-.102.248-.288.455-.41.557-.073.048-.157.072-.242.072-.196 0-.378-.13-.512-.338l7.223-7.227zm-8.73-5.028c.764 0 1.393.232 1.89.693.531.46.8 1.19.873 1.994.056.638.033 1.363.033 2.018 0 1.235-.61 2.3-1.623 2.865-1.016.55-2.193.883-3.508.883-1.33 0-2.538-.33-3.612-.98-.98-.65-1.997-1.168-2.755-1.463-.774-.298-1.53-.48-2.218-.48-1.105 0-2.144.168-3.07.504a4.493 4.493 0 0 1-3.428-1.058l-.33-.33c-.146-.146-.33-.19-.53-.19-1.473 0-2.588.89-2.858 2.23.032 1.37.033 2.73.033 4.135 0 1.412-.06 2.627-.1 3.868-.08 1.232-.047 2.375-.072 3.583-.057 1.062-.028 2.06-.06 3.113 0 1.235.06 2.34.1 3.41.1 1.152.02 2.203.033 3.24.065 1.058.033 2.08.06 3.063.095 1.01.06 2.108.15 3.077.15 1.02.09 1.892.245 2.68.37.952.156 1.79.302 2.47.436.585.102 1.062.134 1.485.134 1.016 0 1.89-.16 2.608-.48l7.234-7.234a4.503 4.503 0 0 1 .097-1.458c0-.316-.033-.61-.033-.952 0-1.106-.575-2.023-1.518-2.598a4.506 4.506 0 0 1-1.96-.087l-7.227 7.227zm-8.73 5.028c.764 0 1.393.232 1.89.693.531.46.8 1.19.873 1.994.056.638.033 1.363.033 2.018 0 1.235-.61 2.3-1.623 2.865-1.016.55-2.193.883-3.508.883-1.33 0-2.538-.33-3.612-.98-.98-.65-1.997-1.168-2.755-1.463-.774-.298-1.53-.48-2.218-.48-1.105 0-2.144.168-3.07.504a4.493 4.493 0 0 1-3.428-1.058l-.33-.33c-.146-.146-.33-.19-.53-.19-1.473 0-2.588.89-2.858 2.23.032 1.37.033 2.73.033 4.135 0 1.412-.06 2.627-.1 3.868-.08 1.232-.047 2.375-.072 3.583-.057 1.062-.028 2.06-.06 3.113 0 1.235.06 2.34.1 3.41.1 1.152.02 2.203.033 3.24.065 1.058.033 2.08.06 3.063.095 1.01.06 2.108.1 3.077.15 1.02.09 1.892.245 2.68.37.952.156 1.79.302 2.47.436.585.102 1.062.134 1.485.134 1.016 0 1.89-.16 2.608-.48l7.234-7.234a4.503 4.503 0 0 1 .097-1.458c0-.316-.033-.61-.033-.952 0-1.106-.575-2.023-1.518-2.598a4.506 4.506 0 0 1-1.96-.087l-7.227 7.227z"/>
+                    </svg>
+                </a>
             </div>
         </section>
 
-        <!-- SECTION 05: Our Relationship With AI -->
-        <section id="ai" class="about-ai-dark scroll-reveal" style="background: #0d0d0d; padding-top: 6rem; padding-bottom: 6rem;">
-            <div class="container--medium">
-                <div class="flex-col" style="max-width: 64rem; margin: 0 auto;">
-                    <div class="width-full" style="margin-bottom: 4rem;">
-                        <p class="section-eyebrow" style="color: var(--color-subtle); margin-bottom: 1.5rem;">AI should make people more capable, not dependent.</p>
-                        <h2 class="about-ai-dark__title" style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2rem;">
-                            AI should make people more capable, not dependent.
-                        </h2>
-                    </div>
-
-                    <div class="ai-dark__principles" style="display: grid; gap: 2rem; margin-top: 3rem;">
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">AI as a Thinking Partner</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">
-                                Infotris sees AI as a thinking partner — not a shortcut. The role of AI is to amplify human curiosity, not replace independent thought.
-                            </p>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">What AI Should Do</div>
-                            <ul style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.8;">
-                                <li>Help explain difficult concepts in multiple ways until understanding clicks.</li>
-                                <li>Provide hints and guidance that point you toward the right thinking, not the right answer.</li>
-                                <li>Help learners understand mistakes by reframing errors as learning opportunities.</li>
-                                <li>Encourage independent problem-solving by asking guiding questions rather than giving solutions.</li>
-                                <li>Review and improve practical work, offering feedback on approach and style.</li>
-                                <li>Support reflection and continuous learning by helping you connect what you've learned to what's next.</li>
-                            </ul>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem;">Trust &amp; Transparency</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">
-                                We believe in transparent AI use. Learners should always know when and how AI is involved, and maintain agency over their own learning journey. The goal is greater capability, not dependency.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <!-- SECTION 09: Our Vision -->
+        <section id="vision" class="about-section about-section--light scroll-reveal" style="background: var(--paper); padding-top: 4rem; padding-bottom: 8rem;">
+            <div class="about-section__label" style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-size: 0.75rem; margin-bottom: 1.5rem;">Our Vision</h2>
+            <h2 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2rem;">A world where people think independently, build boldly, and work alongside intelligence.</h2>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch; margin: 0 0 2rem;">
+                We imagine a future where learning isn't confined to classrooms, capability isn't reduced to credentials, and AI amplifies human thinking instead of replacing it.
+            </p>
+            <p style="font-size: clamp(1.125rem, 2vw, 1.25rem); color: var(--muted); line-height: 1.75; max-width: 68ch;">
+                The future isn't just about knowing more. It's about being able to do more.
+            </p>
+            <blockquote style="font-size: 1.25rem; color: var(--ink); line-height: 1.6; max-width: 68ch; margin: 2rem 0; font-style: italic; border-left: 4px solid var(--accent); padding-left: 1rem;">
+                <p>Learn · Build · Grow</p>
+            </blockquote>
         </section>
 
-        <!-- SECTION 06: Who We're Building For -->
-        <section id="who" class="about-who-dark scroll-reveal" style="background: #0d0d0d; padding-top: 6rem; padding-bottom: 6rem;">
-            <div class="container--medium">
-                <div class="flex-col" style="max-width: 64rem; margin: 0 auto;">
-                    <div class="width-full" style="margin-bottom: 4rem;">
-                        <p class="section-eyebrow" style="color: var(--color-subtle); margin-bottom: 1.5rem;">Built for the curious. Open to everyone.</p>
-                        <h2 class="about-who-dark__title" style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2rem;">
-                            Built for the curious.
-                            <span style="color: #3b82f6;">Open to everyone.</span>
-                        </h2>
-                    </div>
-
-                    <div class="who-dark__audience" style="display: grid; gap: 1.5rem; margin-top: 3rem;">
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">Students</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">High school and university students using Infotris to supplement their education, explore subjects not offered at school, and build practical skills alongside their studies.</p>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">University Learners</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">College and graduate students deepening expertise in their major, exploring interdisciplinary topics, and building project portfolios that matter for careers.</p>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">Developers</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Software developers learning new languages, frameworks, and architectures — not just syntax, but how to think, design, and build better software.</p>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">Beginners</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Anyone starting their learning journey. Clear paths, gentle introduction, and immediate practice so you build confidence from day one.</p>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">Professionals</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Working professionals upskilling, reskilling, or exploring new domains without returning to full-degree programs. Learn on your schedule, around your work.</p>
-                        </div>
-
-                        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 2rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.5rem;">Self-Taught Learners</div>
-                            <p style="font-size: 0.9375rem; color: #a8a8a8; line-height: 1.6;">Independent learners who have been teaching themselves and want structure, community, and a way to demonstrate what they can do.</p>
-                        </div>
-                    </div>
-
-                    <p class="who-dark__note" style="margin-top: 3rem; font-size: 0.9375rem; color: #666666; line-height: 1.8; max-width: 48rem;">
-                        Curiosity and willingness to grow matter more than someone's background, degree, or location. Infotris is built for a global community of learners who are driven by the desire to understand, create, and improve.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 07: Our Vision -->
-        <section id="vision" class="about-vision-dark scroll-reveal" style="background: #0d0d0d; padding-top: 6rem; padding-bottom: 8rem;">
-            <div class="container--medium">
-                <div class="flex-col" style="max-width: 64rem; margin: 0 auto;">
-                    <div class="width-full" style="margin-bottom: 4rem;">
-                        <p class="section-eyebrow" style="color: var(--color-subtle); margin-bottom: 1.5rem;">Your growth doesn't stop here.</p>
-                        <h2 class="about-vision-dark__title" style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2rem;">
-                            Your growth doesn't stop here.
-                        </h2>
-                    </div>
-
-                    <div class="vision-dark__content" style="font-size: 1.0625rem; color: #a8a8a8; line-height: 1.8; max-width: 52rem; margin: 0;">
-                        <p style="margin-bottom: 1.5rem;">
-                            A future where people can continuously learn, demonstrate their abilities, build meaningful things, and develop their potential without being restricted by traditional learning boundaries. Where the gap between having an idea and having the capability to execute it is narrow — not because information is easier to find, but because the system helps you grow into the person who can make it real.
-                        </p>
-                        <p style="margin-bottom: 1.5rem;">
-                            We are building Infotris as a long-term ecosystem, not a short-term course. The journey from knowledge to capability to creation to impact is continuous, and Infotris is designed to accompany you at every stage.
-                        </p>
-                    </div>
-
-                    <div class="vision-dark__cta" style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.04);">
-                        <p style="font-size: 1rem; font-weight: 600; color: #ffffff; margin-bottom: 1rem;">Learn with curiosity. Build with purpose. Grow without limits.</p>
-                        <div class="hero-ctas" style="justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                            <a href="courses" class="btn-primary" style="color: var(--bg-light); background-color: var(--bg-dark);">Start Your Journey</a>
-                            <a href="trisgraph" class="btn-secondary" style="color: var(--text-primary); background-color: transparent; border-color: var(--color-border-subtle);">View TrisGraph</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </main>
 
@@ -393,7 +283,7 @@
                     <img src="assets/logo.png" alt="Infotris logo" width="36" height="36">
                     <span>Infotris</span>
                 </a>
-                <p class="footer-tagline">Learn &#8226; Build &#8226; Grow</p>
+                <p class="footer-tagline">Learn • Build • Grow</p>
                 <p class="footer-mission">
                     Infotris doesn't create knowledge — it organizes the world's knowledge into structured trails so anyone can learn, build, and grow.
                 </p>
@@ -403,8 +293,8 @@
                 <h3 class="footer-heading">Navigation</h3>
                 <ul class="footer-links">
                     <li><a href="./">Home</a></li>
-                    <li><a href="about">About</a> &#124; </li>
-                    <li><a href="careers">Career Paths</a></li>
+                    <li><a href="about">About</a></li>
+                    <li><a href="careers">Careers</a></li>
                     <li><a href="courses">Skills</a></li>
                 </ul>
             </div>
