@@ -53,11 +53,18 @@ export default function AppHeader() {
           // Signed in: show user actions
           <>
             <span className="workspace-sidebar-label">
-              {user?.displayName || user?.email || "Learner"}
+              <Link
+                className="nav-link"
+                href="/dashboard"
+                prefetch={false}
+                style={{ textDecoration: "none" }}
+              >
+                {user?.displayName || user?.email || "Learner"}
+              </Link>
             </span>
             <Link
               className="nav-link"
-              href="/dashboard/"
+              href="/ai"
               prefetch={false}
             >
               Workspace
