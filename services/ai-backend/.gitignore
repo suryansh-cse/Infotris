@@ -1,6 +1,1 @@
-.env
-.env.*
-!.env.example
-__pycache__/
-*.py[cod]
-.pytest_cache/
+.env\nfirebase-admin.json\n!.env.example\n__pycache__/\n*.pyc\n.pytest_cache/
