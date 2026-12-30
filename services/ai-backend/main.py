@@ -7,11 +7,11 @@ app = FastAPI(title='Infotris AI Backend', version='1.0.0')
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r'https?://(?:www\.)?(infotris\.com|suryansh-cse\.github\.io|localhost:3000)',
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
-    allow_methods=['GET', 'POST', 'OPTIONS'],
-    allow_headers=['*',
-    expose_headers=['*'],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "Accept", "Origin"],
+    expose_headers=["*"],
 )
 
-app.include_router(api_router, prefix='/v1')
+app.include_router(api_router, prefix="/v1")
