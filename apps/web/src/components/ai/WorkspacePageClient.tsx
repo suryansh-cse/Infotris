@@ -41,7 +41,7 @@ export default function WorkspacePageClient() {
 
   if (isLoading) {
     return (
-      <PageMotion variant="workspace">
+      <PageMotion variant="home">
         <section aria-live="polite" className="workspace-loading">
           <span aria-hidden="true" className="loading-orbit" />
           <p>Loading your workspace...</p>
@@ -113,7 +113,7 @@ export default function WorkspacePageClient() {
   ) : null;
 
   return (
-    <PageMotion variant="workspace">
+    <PageMotion variant="home">
       <div className="workspace-shell" style={{display: 'flex', flexDirection: 'row', width: '100vw', height: '100vh', overflow: 'hidden'}}>
         <WorkspaceSidebar
           displayName={displayName}

@@ -80,7 +80,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
   const isSignup = mode === "signup";
 
   return (
-    <PageMotion variant={isSignup ? "auth-signup" : "auth-signin"}>
+    <PageMotion variant="home">
       <section className="auth-shell">
       <div className="auth-card" data-motion-reveal="focus">
         <p className="eyebrow" data-motion-reveal="rise">Learn · Build · Grow</p>

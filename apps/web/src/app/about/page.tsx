@@ -2,7 +2,7 @@ import PageMotion from "@/components/PageMotion";
 
 export default function AboutPage() {
   return (
-    <PageMotion variant="about">
+    <PageMotion variant="home">
       <div className="max-w-5xl mx-auto px-6 pt-24 pb-20">
         <section className="section-identity" data-motion-reveal="rise">
           <p className="eyebrow">Our Identity</p>
