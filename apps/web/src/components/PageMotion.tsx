@@ -14,16 +14,19 @@ import { useEffect, useRef, useState } from "react";
  * The rAF loop runs only on the client (ssr-safe with typeof window check).
  */
 export default function PageMotion({ children, variant }: { children: React.ReactNode; variant?: string }) {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
   const rafRef = useRef<number | null>(null);
   const scrollPosRef = useRef(0);
   const lastSectionRef = useRef<string | null>(null);
 
-  // Check reduced motion — only on client
+  // Check reduced motion — only on client; setState lazily avoids cascading renders
   useEffect(() => {
     if (typeof window !== "undefined") {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      setReducedMotion(mq.matches);
       mq.addEventListener("change", (e) => setReducedMotion(e.matches));
     }
   }, []);

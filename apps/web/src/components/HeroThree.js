@@ -14,29 +14,34 @@ const OrbitControls_ = dynamic(
 );
 
 export default function HeroThree() {
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [webglAvailable, setWebglAvailable] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
+  const [webglAvailable, setWebglAvailable] = useState(
+    typeof window !== "undefined"
+      ? (() => {
+          try {
+            const canvas = document.createElement("canvas");
+            return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+          } catch (e) {
+            return false;
+          }
+        })()
+      : false
+  );
   const [mounted, setMounted] = useState(false);
 
-  // Check reduced motion media query — only on client
+  // Check reduced motion media query — only on client; setState lazily avoids cascading renders
   useEffect(() => {
     if (typeof window !== "undefined") {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      setReducedMotion(mq.matches);
       mq.addEventListener("change", (e) => setReducedMotion(e.matches));
     }
   }, []);
 
-  // Check WebGL availability — only on client
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      setWebglAvailable(!!ctx);
-    } catch (e) {
-      setWebglAvailable(false);
-    }
-  }, []);
+  
 
   // Main Three.js init — runs only on client after checks
   useEffect(() => {
