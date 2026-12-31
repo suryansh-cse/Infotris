@@ -73,6 +73,23 @@ body:has(.about) {
   margin: 0 0 var(--margin);
 }
 
+/* Section label — small uppercase muted with letter-spacing */
+.section .eyebrow {
+  display: inline-block;
+  font-size: var(--caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin: 0 0 var(--margin-xs, 8px);
+  white-space: nowrap;
+}
+
+/* Reduce the bottom margin of eyebrow when followed by h2 */
+.section .eyebrow + h2 {
+  margin-top: 2px;
+}
+
 /* ── Hero identity (top of about) ──────────────────────────────── */
 .section-identity .hero-copy {
   max-width: 600px;
@@ -116,4 +133,31 @@ body:has(.about) {
   .section-vision {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* ── Encoding-safe headline: "Learn → Understand → Practise → Build → Grow" ──── */
+.headline-safe {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.headline-safe .headline-word {
+  display: inline-flex;
+  flex: 1;
+  color: var(--text-muted);
+  font-size: var(--body);
+  line-height: 1.5;
+}
+
+.headline-safe .separator {
+  margin: 0 var(--gutter);
+  color: var(--text-muted);
+  font-size: var(--body);
+  line-height: 1.5;
+}
+
+.headline-safe .separator::after {
+  content: " →";
+  margin-left: 0.5em;
+  color: currentColor;
 }
