@@ -5,7 +5,7 @@ export default function AppFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <p>Infotris</p>
-        <p>Learn � Build � Grow</p>
+        <p>Learn · Build · Grow</p>
         <nav className="footer-nav">
           <Link className="footer-nav-link" href="/about/" prefetch={false}>
             About
