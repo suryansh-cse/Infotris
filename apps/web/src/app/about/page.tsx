@@ -7,45 +7,109 @@ export default function AboutPage() {
         <section>
           <p>Our Identity</p>
           <h2>Infotris</h2>
-          <p>A platform turning knowledge into understanding and ideas into real projects.</p>
+          <p>
+            An ecosystem designed to help people learn, build and grow with AI. We
+            believe in human-AI collaboration — not blind AI-generated coding. Users
+            learn to write, understand, test, debug and improve code while AI works
+            alongside them as a collaborative partner.
+          </p>
         </section>
 
         <section>
-          <p>The Problem</p>
-          <h2>Information alone does not guarantee capability</h2>
-          <p>Knowledge without application is merely information. True learning requires deliberate practice, reflection, and the construction of something useful.</p>
+          <p>The Philosophy</p>
+          <h2>Learning through understanding, not automation</h2>
+          <p>
+            AI is most effective when it partners with humans who stay in the
+            driver's seat. Infotris helps you learn to write code you understand,
+            debug issues you can fix, and improve solutions you own — with AI as
+            your co-pilot, not your replacement.
+          </p>
         </section>
 
         <section>
-          <h2>Learn &rarr; Understand &rarr; Practise &rarr; Build &rarr; Grow</h2>
-          <p>Learning is not memorisation. It is a cycle of inquiry, execution, and iteration. The best understanding comes from building something real.</p>
+          <p>The Pillars</p>
+          <h2>Learn • Build • Grow</h2>
+          <p>
+            Our platform is built on four core pillars that define the Infotris
+            experience:
+          </p>
         </section>
 
         <section>
-          <h2>One ecosystem. A continuous journey.</h2>
-          <p>From the classroom to the career, from the individual to the community. Learning lasts beyond a single lesson — it makes room to understand, apply, and reflect.</p>
+          <h2>1. AI-assisted learning and coding</h2>
+          <p>
+            Get help writing and understanding code with AI that explains,
+            suggestions, and refactors — always keeping you in control.
+          </p>
         </section>
 
         <section>
-          <h2>The Person Behind Infotris</h2>
-          <p>Suryansh</p>
-          <p>Founder of Infotris, turning knowledge into understanding and ideas into real projects.</p>
+          <h2>2. Learning through understanding and practical implementation</h2>
+          <p>
+            Move beyond tutorials by building real projects you can demo, test,
+            and ship. Every concept is reinforced through hands-on implementation.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. A collaborative AI coding environment</h2>
+          <p>
+            Write, run, and iterate on code in a workspace where AI assists but
+            never takes over. Stay in the driver's seat while AI handles the
+            tedious parts.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. TrisGraph: your learning journey in 3D</h2>
+          <p>
+            TrisGraph is a dynamic 3D representation of your consistency, skills,
+            achievements and learning journey. Visualize your progress, identify
+            gaps, and see how your abilities compound over time.
+          </p>
+          <a href="/dashboard/" aria-label="View your TrisGraph">
+            View your TrisGraph →
+          </a>
+        </section>
+
+        <section>
+          <h2>5. An interconnected ecosystem for learning, building and personal growth</h2>
+          <p>
+            From the first concept to the finished project, Infotris connects every
+            step of your journey. Learn concepts, build projects, track your
+            TrisGraph, and grow your capabilities — all in one place.
+          </p>
         </section>
 
         <section>
           <h2>Our AI Philosophy</h2>
-          <p>AI should augment human thinking, not replace it. The best outcomes come from humans using AI to explore ideas faster, verify assumptions, and build faster — always staying in the driver&apos;s seat.</p>
+          <p>
+            AI should augment human thinking, not replace it. The best outcomes
+            come from humans using AI to explore ideas faster, verify assumptions,
+            and build faster — always staying in the driver's seat. We design
+            Infotris so you remain the expert: you learn, you understand, you
+            test, and you decide what gets shipped.
+          </p>
         </section>
 
         <section>
           <h2>Who We Are Building For</h2>
-          <h2>An inclusive ecosystem for everyone</h2>
-          <p>Learning should be accessible regardless of background, location, or prior experience. That&apos;s why Infotris is built as a shared, continuously improving platform — open principles, measurable progress, and a community that learns together.</p>
+          <p>
+            Infotris is for anyone who wants to learn AI-assisted coding while
+            maintaining deep understanding of their craft. Whether you're a
+            student, a professional developer, or a curious learner, our ecosystem
+            supports your growth — accessible regardless of background, location,
+            or prior experience.
+          </p>
         </section>
 
         <section>
-          <h2>Making knowledge more accessible</h2>
-          <p>The goal is simple: lower the barrier between having an idea and building something that teaches it. When knowledge is shareable, everyone grows.</p>
+          <h2>Learn • Build • Grow</h2>
+          <p>
+            The Infotris tagline represents our core philosophy: learn with
+            intention, build with purpose, and grow continuously. AI is your
+            partner, not your substitute.
+          </p>
         </section>
       </div>
     </PageMotion>

@@ -19,7 +19,7 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Infotris | Learn · Build · Grow",
   description:
-    "A clearer, more practical way for university students to learn engineering and technology.",
+    "Infotris is an ecosystem to learn, build, and grow with AI through hands-on learning, human-AI collaboration, and real-world skill development.",
 };
 
 /**
