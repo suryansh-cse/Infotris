@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import PageMotion from "@/components/PageMotion";
 import HeroThree from "@/components/HeroThree";
 
@@ -30,14 +30,12 @@ export default function Home() {
   const pathname = usePathname();
   const isSignedIn = pathname !== "/auth/signin/" && pathname !== "/auth/signup/";
 
-  // Staggered headline reveal state
-  const [revealed, setRevealed] = useState(false);
+  // Staggered headline reveal
   const headlineRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     // Play headline reveal sequence once on mount
     const timer = setTimeout(() => {
-      setRevealed(true);
       // Add visible class to trigger CSS transition
       requestAnimationFrame(() => {
         headlineRef.current!.classList.add("headline-revealed");

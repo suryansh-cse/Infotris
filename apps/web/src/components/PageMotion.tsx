@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  *   - Animates only transform and opacity; does not hijack native scrolling
  *   - Respects prefers-reduced-motion
  *
- * Usage: <PageMotion variant="home">...children...</PageMotion>
+ * Usage: <PageMotion...>children...</PageMotion>
  * The rAF loop runs only on the client (ssr-safe with typeof window check).
  */
 export default function PageMotion({ children, variant }: { children: React.ReactNode; variant?: string }) {
@@ -21,7 +21,6 @@ export default function PageMotion({ children, variant }: { children: React.Reac
   );
   const rafRef = useRef<number | null>(null);
   const scrollPosRef = useRef(0);
-  const lastSectionRef = useRef<string | null>(null);
 
   // Check reduced motion — only on client; setState lazily avoids cascading renders
   useEffect(() => {
@@ -35,12 +34,11 @@ export default function PageMotion({ children, variant }: { children: React.Reac
   useEffect(() => {
     if (reducedMotion || rafRef.current) return;
 
-    const loop = (time: number) => {
+    const loop = () => {
       if (typeof window === "undefined") return;
 
       // Scroll position (pixel offset from top)
       const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-      const delta = scrollY - scrollPosRef.current;
       scrollPosRef.current = scrollY;
 
       // Background transition: map scroll to background color shift

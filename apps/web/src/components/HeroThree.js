@@ -1,14 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
 
-// Dynamically import Three.js only on the client (ssr: false)
-const Three = dynamic(
-  () => import("three"),
-  { ssr: false }
-);
-const OrbitControls_ = dynamic(
+const Three = dynamic(() => import("three"), { ssr: false });
+const OrbitControls_dynamic = dynamic(
   () => import("three/examples/jsm/controls/OrbitControls"),
   { ssr: false }
 );
@@ -19,13 +15,13 @@ export default function HeroThree() {
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false
   );
-  const [webglAvailable, setWebglAvailable] = useState(
+  const [webglAvailable] = useState(
     typeof window !== "undefined"
       ? (() => {
           try {
             const canvas = document.createElement("canvas");
             return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-          } catch (e) {
+          } catch {
             return false;
           }
         })()
@@ -41,20 +37,19 @@ export default function HeroThree() {
     }
   }, []);
 
-  
-
   // Main Three.js init — runs only on client after checks
   useEffect(() => {
     if (reducedMotion || !webglAvailable || mounted) return;
 
-    // @ts-ignore — Three.js types loaded dynamically
-    const Three = require("three");
-    // @ts-ignore
-    const OrbitControls = require("three/examples/jsm/controls/OrbitControls").OrbitControls;
+    const THREE = Three();
+    const OrbitControlsModule = OrbitControls_dynamic();
 
-    const scene = new Three.Scene();
-    const camera = new Three.PerspectiveCamera(45, 2, 0.1, 100);
-    const renderer = new Three.WebGLRenderer({ antialias: true, alpha: true });
+    const ThreeJs = THREE.default || THREE;
+    const OrbitControls = OrbitControlsModule.OrbitControls;
+
+    const scene = new ThreeJs.Scene();
+    const camera = new ThreeJs.PerspectiveCamera(45, 2, 0.1, 100);
+    const renderer = new ThreeJs.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min((typeof window !== "undefined" ? window.devicePixelRatio : 1), 2));
     renderer.setSize(400, 300);
 
@@ -76,7 +71,7 @@ export default function HeroThree() {
     controls.maxDistance = 15;
 
     // Load Infotris logo SVG as texture
-    const textureLoader = new Three.TextureLoader();
+    const textureLoader = new ThreeJs.TextureLoader();
     const infotrisTexture = textureLoader.load(
       "/infotris-logo.svg",
       // on load: create glass card planes
@@ -93,7 +88,6 @@ export default function HeroThree() {
         for (let i = 0; i < cardCount; i++) {
           const angle = -arc / 2 + i * arc;
           const x = Math.cos(angle) * 4;
-          const z = Math.sin(angle) * 4;
 
           // Plane geometry
           const geometry = new Three.PlaneGeometry(cardWidth, cardHeight, 32, 32);
