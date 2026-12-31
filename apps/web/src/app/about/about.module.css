@@ -1,0 +1,119 @@
+/* About page — Obsidian/Origin design tokens matching landing.module.css spec */
+/* Canvas: #050507 | Cards: #0b0b10 | Hairline: 1px solid rgba(255,255,255,0.08) | Accent: #7c6af6 */
+
+.about {
+  --canvas: #050507;
+  --surface: #0b0b10;
+  --text: #f7f7fa;
+  --text-muted: #a2a2b0;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --accent: #7c6af6;
+  --accent-text: #7c6af6;
+
+  --display: clamp(40px, 5.2vw, 68px);
+  --heading: clamp(28px, 3.2vw, 40px);
+  --title: 21px;
+  --body-large: 17px;
+  --body: 15px;
+  --caption: 12px;
+
+  --margin: 24px;
+  --gutter: 24px;
+  --section-space: clamp(72px, 10vw, 128px);
+  --radius: 20px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  width: 100%;
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--text);
+  font-size: var(--body);
+  line-height: 1.65;
+  word-spacing: normal;
+}
+
+/* Light theme — Origin overrides */
+:global(html[data-theme="light"]) .about {
+  --canvas: #ffffff;
+  --surface: #f7f7fa;
+  --text: #0a0a0f;
+  --text-muted: #565663;
+  --hairline: rgba(10, 10, 20, 0.11);
+  --hairline-strong: rgba(10, 10, 20, 0.26);
+  --accent-text: #5a48d4;
+  --accent-glow: rgba(124, 106, 246, 0.13);
+  --surface: #f7f7fa;
+}
+
+/* Page container — centered, padded, never hugs edge */
+.about .page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 96px;
+  padding-bottom: 48px;
+}
+
+/* Ensure body background respects the canvas token when about is the only mounted page */
+body:has(.about) {
+  background: var(--canvas);
+  color: var(--text);
+}
+
+/* ── Section base — consistent spacing & typography ──────────────── */
+.section {
+  padding: var(--section-space) 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section h2 {
+  font-size: var(--heading);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin: 0 0 var(--margin);
+}
+
+/* ── Hero identity (top of about) ──────────────────────────────── */
+.section-identity .hero-copy {
+  max-width: 600px;
+}
+
+.section-identity h2 {
+  font-size: clamp(42px, 6vw, 56px);
+}
+
+/* ── Problem, Philosophy, Ecosystem — 2-column grid on desktop ──── */
+.section-problem,
+.section-philosophy,
+.section-ecosystem {
+  display: grid;
+  gap: var(--gutter);
+}
+
+@media (min-width: 841px) {
+  .section-problem,
+  .section-philosophy,
+  .section-ecosystem {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Founder, AI Philosophy, Audience, Vision — single card style ─ */
+.section-founder,
+.section-ai-philosophy,
+.section-audience,
+.section-vision {
+  text-align: center;
+}
+
+/* ── Make Knowledge More Accessible — subtle grid ──────────────── */
+.section-vision {
+  display: grid;
+  gap: var(--gutter);
+}
+
+@media (min-width: 841px) {
+  .section-vision {
+    grid-template-columns: 1fr 1fr;
+  }
+}
