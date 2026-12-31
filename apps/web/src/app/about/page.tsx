@@ -29,9 +29,7 @@ export default function AboutPage() {
         <section>
           <h2>The Person Behind Infotris</h2>
           <p>Suryansh</p>
-          <p className="text-xs text-muted">
-            Founder of Infotris, turning knowledge into understanding and ideas into real projects.
-          </p>
+          <p>Founder of Infotris, turning knowledge into understanding and ideas into real projects.</p>
         </section>
 
         <section>
@@ -40,9 +38,9 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2>Who We are Building For</h2>
-          <h2 className="text-muted">An inclusive ecosystem for everyone</h2>
-          <p>Learning should be accessible regardless of background, location, or prior experience. &apos;why Infotris is built as a shared, continuously improving platform — open principles, measurable progress, and a community that learns together.</p>
+          <h2>Who We Are Building For</h2>
+          <h2>An inclusive ecosystem for everyone</h2>
+          <p>Learning should be accessible regardless of background, location, or prior experience. That&apos;s why Infotris is built as a shared, continuously improving platform — open principles, measurable progress, and a community that learns together.</p>
         </section>
 
         <section>
